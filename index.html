@@ -1,0 +1,2884 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, maximum-scale=1.0">
+<meta name="teachany-stage" content="middle">
+<title>人教版初中数学互动教材</title>
+<style>
+:root {
+  --bg: #f4f7fb;
+  --bg-grad: linear-gradient(160deg, #eef4ff 0%, #f7f9fc 45%, #fdf2f8 100%);
+  --card: #ffffff;
+  --text: #1e293b;
+  --text-secondary: #64748b;
+  --primary: #3b82f6;
+  --primary-deep: #2563eb;
+  --primary-light: #e8f0fe;
+  --accent: #f59e0b;
+  --accent-deep: #ea8800;
+  --accent-light: #fff3e0;
+  --success: #10b981;
+  --success-light: #ecfdf5;
+  --danger: #ef4444;
+  --danger-light: #fef2f2;
+  --purple: #8b5cf6;
+  --border: #e6ebf2;
+  --shadow: 0 2px 10px rgba(30,41,59,0.06), 0 1px 3px rgba(30,41,59,0.04);
+  --shadow-md: 0 6px 20px rgba(30,41,59,0.08);
+  --shadow-lg: 0 16px 48px rgba(30,41,59,0.14);
+  --radius: 18px;
+  --radius-sm: 12px;
+  --font-size: 16px;
+  --font-size-sm: 14px;
+  --font-size-lg: 20px;
+  --font-size-xl: 24px;
+  --line-height: 1.7;
+  --transition: 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{font-size:var(--font-size);-webkit-tap-highlight-color:transparent;scroll-behavior:smooth}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  background:var(--bg-grad);background-attachment:fixed;color:var(--text);line-height:var(--line-height);
+  -webkit-font-smoothing:antialiased;overflow-x:hidden;padding-bottom:80px;
+  -webkit-text-size-adjust:100%;
+}
+/* 暗色主题 */
+body.theme-dark{
+  --bg:#0f172a; --bg-grad:linear-gradient(160deg,#0f172a 0%,#131c33 50%,#1a1330 100%);
+  --card:#1e293b; --text:#e2e8f0; --text-secondary:#94a3b8;
+  --border:#334155; --primary-light:#1e3a5f; --accent-light:#3a2a10;
+  --success-light:#0c2e22; --danger-light:#3a1414;
+  --shadow:0 2px 10px rgba(0,0,0,0.3); --shadow-md:0 6px 20px rgba(0,0,0,0.4);
+  --shadow-lg:0 16px 48px rgba(0,0,0,0.5);
+}
+
+/* ── Header ── */
+.header{
+  position:sticky;top:0;z-index:100;background:rgba(255,255,255,0.82);
+  backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);
+  border-bottom:1px solid var(--border);padding:12px 16px;
+  display:flex;align-items:center;justify-content:space-between;
+}
+body.theme-dark .header{background:rgba(15,23,42,0.85)}
+.header h1{font-size:18px;font-weight:800;letter-spacing:-0.5px;
+  background:linear-gradient(120deg,var(--primary) 0%,var(--purple) 100%);
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.header .badge{font-size:11px;background:linear-gradient(135deg,var(--primary),var(--primary-deep));
+  color:#fff;padding:4px 11px;border-radius:20px;font-weight:700;
+  box-shadow:0 3px 10px rgba(59,130,246,0.35)}
+.header-actions{display:flex;align-items:center;gap:8px}
+.km-btn{
+  padding:7px 13px;border-radius:16px;border:1.5px solid var(--border);
+  background:var(--card);font-size:12px;font-weight:700;color:var(--text);
+  cursor:pointer;white-space:nowrap;transition:var(--transition);
+}
+.km-btn:active{transform:scale(0.92)}
+.theme-btn{
+  width:38px;height:38px;border-radius:14px;border:1.5px solid var(--border);
+  background:var(--card);font-size:18px;cursor:pointer;display:flex;
+  align-items:center;justify-content:center;transition:var(--transition);
+}
+.theme-btn:active{transform:scale(0.88) rotate(-20deg)}
+
+/* ── Grade Tabs ── */
+.grade-tabs{
+  display:flex;gap:8px;padding:16px 16px 0;overflow-x:auto;
+  scrollbar-width:none;-ms-overflow-style:none;
+}
+.grade-tabs::-webkit-scrollbar{display:none}
+.grade-tab{
+  flex-shrink:0;padding:11px 22px;border-radius:24px;font-size:15px;
+  font-weight:700;border:1.5px solid var(--border);background:var(--card);
+  color:var(--text-secondary);cursor:pointer;transition:var(--transition);
+  white-space:nowrap;user-select:none;box-shadow:var(--shadow);
+}
+.grade-tab.active{background:linear-gradient(135deg,var(--primary),var(--purple));
+  color:#fff;border-color:transparent;box-shadow:0 6px 18px rgba(59,130,246,0.4);
+  transform:translateY(-1px)}
+.grade-tab:active{transform:scale(0.96)}
+
+/* ── Category Tabs ── */
+.cat-tabs{
+  display:flex;gap:6px;padding:12px 16px;overflow-x:auto;
+  scrollbar-width:none;-ms-overflow-style:none;
+}
+.cat-tabs::-webkit-scrollbar{display:none}
+.cat-tab{
+  flex-shrink:0;padding:8px 16px;border-radius:20px;font-size:13px;
+  font-weight:600;border:1.5px solid var(--border);background:var(--card);
+  color:var(--text-secondary);cursor:pointer;transition:var(--transition);
+  white-space:nowrap;user-select:none;box-shadow:var(--shadow);
+}
+.cat-tab.active{background:linear-gradient(135deg,#475569,#334155);color:#fff;border-color:transparent}
+.cat-tab.accent-active{background:linear-gradient(135deg,var(--accent),var(--accent-deep));color:#fff;border-color:transparent;box-shadow:0 4px 12px rgba(245,158,11,0.4)}
+.cat-tab.danger-active{background:linear-gradient(135deg,#f87171,var(--danger));color:#fff;border-color:transparent;box-shadow:0 4px 12px rgba(239,68,68,0.4)}
+.cat-tab:active{transform:scale(0.96)}
+
+/* ── Topic Card ── */
+.topic-list{padding:0 16px;display:flex;flex-direction:column;gap:12px}
+.topic-card{
+  background:var(--card);border-radius:var(--radius);border:1.5px solid var(--border);
+  box-shadow:var(--shadow);overflow:hidden;transition:var(--transition);
+  position:relative;
+}
+.topic-card::before{
+  content:'';position:absolute;left:0;top:14px;bottom:14px;width:4px;
+  border-radius:0 4px 4px 0;background:var(--primary);opacity:0.85;
+}
+.topic-card[data-cat="key"]::before{background:linear-gradient(var(--accent),var(--accent-deep))}
+.topic-card[data-cat="difficult"]::before{background:linear-gradient(#f87171,var(--danger))}
+/* 重点：更醒目的橙色描边 */
+.topic-card[data-cat="key"]{
+  border-color:var(--accent);
+  box-shadow:0 4px 16px rgba(245,158,11,0.18), 0 0 0 1px rgba(245,158,11,0.25);
+}
+.topic-card[data-cat="key"].open{
+  border-color:var(--accent-deep);
+  box-shadow:0 12px 36px rgba(245,158,11,0.28), 0 0 0 2px rgba(245,158,11,0.35);
+}
+.topic-card.open{box-shadow:var(--shadow-lg);transform:translateY(-2px)}
+.topic-card:active{transform:scale(0.99)}
+.topic-header{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:16px 18px 16px 22px;cursor:pointer;user-select:none;
+  -webkit-user-select:none;touch-action:manipulation;
+}
+.topic-header:active{background:rgba(0,0,0,0.02)}
+.topic-info{flex:1;min-width:0}
+.topic-title{font-size:16.5px;font-weight:700;color:var(--text);letter-spacing:-0.2px}
+.topic-subtitle{font-size:12.5px;color:var(--text-secondary);margin-top:3px}
+.topic-badges{display:flex;gap:6px;flex-shrink:0;margin-right:10px}
+.topic-badge{
+  font-size:11px;padding:3px 10px;border-radius:12px;font-weight:700;
+}
+.badge-key{background:var(--accent-light);color:var(--accent-deep);box-shadow:inset 0 0 0 1px rgba(245,158,11,0.3)}
+.badge-difficult{background:var(--danger-light);color:var(--danger)}
+.badge-basic{background:var(--primary-light);color:var(--primary)}
+.chevron{
+  width:30px;height:30px;border-radius:50%;background:rgba(59,130,246,0.08);
+  display:flex;align-items:center;justify-content:center;
+  transition:transform var(--transition);flex-shrink:0;
+}
+.chevron svg{width:16px;height:16px;color:var(--primary)}
+.topic-card.open .chevron{transform:rotate(180deg);background:var(--primary)}
+.topic-card.open .chevron svg{color:#fff}
+
+/* ── Topic Body ── */
+.topic-body{display:none;padding:0 18px 18px 22px;animation:fadeIn 0.35s var(--ease-spring)}
+.topic-card.open .topic-body{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:translateY(0)}}
+
+.topic-desc{font-size:14px;color:var(--text-secondary);margin-bottom:14px;padding:13px 15px;
+  background:linear-gradient(135deg,rgba(59,130,246,0.05),rgba(139,92,246,0.05));
+  border-radius:var(--radius-sm);line-height:1.75;border-left:3px solid var(--primary)}
+
+/* ── Key Points ── */
+.key-points{margin-bottom:14px}
+.key-points h4{font-size:13px;color:var(--accent-deep);margin-bottom:9px;font-weight:800;
+  display:flex;align-items:center;gap:6px}
+.key-points h4::before{content:'★';color:var(--accent)}
+.key-points ul{list-style:none;display:flex;flex-direction:column;gap:7px}
+.key-points li{font-size:14px;padding:9px 13px;background:var(--accent-light);border-radius:9px;
+  border-left:3px solid var(--accent);position:relative;line-height:1.6}
+
+/* ── Geo Canvas ── */
+.geo-container{
+  position:relative;margin:14px 0;border-radius:var(--radius-sm);
+  overflow:hidden;background:#f0f4f8;border:1px solid var(--border);
+  touch-action:none;user-select:none;-webkit-user-select:none;
+}
+.geo-container canvas{display:block;width:100%;height:auto}
+.geo-container.full{position:fixed;top:0;left:0;width:100vw;height:100vh;z-index:200;border-radius:0}
+.geo-close{position:absolute;top:10px;right:10px;z-index:201;
+  width:32px;height:32px;border-radius:50%;background:rgba(0,0,0,0.5);color:#fff;
+  border:none;font-size:18px;cursor:pointer;display:none;align-items:center;justify-content:center}
+.geo-container.full .geo-close{display:flex}
+.geo-hint{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);
+  font-size:11px;color:#8899aa;background:rgba(255,255,255,0.8);padding:3px 10px;border-radius:10px}
+
+/* ── 3D Container ── */
+.d3-container{
+  width:100%;height:280px;border-radius:var(--radius-sm);overflow:hidden;
+  background:linear-gradient(135deg,#1a1a2e 0%,#16213e 50%,#0f3460 100%);
+  margin:14px 0;cursor:grab;touch-action:none;position:relative;
+}
+.d3-container:active{cursor:grabbing}
+.d3-container canvas{display:block}
+.d3-hint{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);
+  font-size:11px;color:rgba(255,255,255,0.6);background:rgba(0,0,0,0.4);
+  padding:4px 12px;border-radius:12px;pointer-events:none}
+
+/* ── Exercises ── */
+.exercises{margin-top:16px}
+.exercises h4{font-size:15px;font-weight:800;margin-bottom:10px;color:var(--text);
+  display:flex;align-items:center;gap:6px}
+.exercises h4::before{content:'✏️';font-size:14px}
+.exercise-item{
+  background:var(--card);border-radius:var(--radius-sm);padding:15px;
+  margin-bottom:10px;border:1.5px solid var(--border);
+  transition:var(--transition);box-shadow:var(--shadow);
+}
+.exercise-item.correct{border-color:var(--success);background:var(--success-light);box-shadow:0 4px 14px rgba(16,185,129,0.12)}
+.exercise-item.wrong{border-color:var(--danger);background:var(--danger-light);box-shadow:0 4px 14px rgba(239,68,68,0.12)}
+.exercise-q{font-size:14px;font-weight:600;margin-bottom:11px;line-height:1.6}
+.exercise-options{display:flex;flex-wrap:wrap;gap:8px}
+.exercise-option{
+  padding:9px 17px;border-radius:14px;font-size:14px;border:1.5px solid var(--border);
+  background:var(--card);cursor:pointer;transition:var(--transition);user-select:none;
+  -webkit-user-select:none;touch-action:manipulation;font-weight:500;
+}
+.exercise-option:active{transform:scale(0.93)}
+.exercise-option.selected{background:linear-gradient(135deg,var(--primary),var(--primary-deep));color:#fff;border-color:transparent;box-shadow:0 4px 12px rgba(59,130,246,0.35)}
+.exercise-option.correct-choice{background:linear-gradient(135deg,#34d399,var(--success));color:#fff;border-color:transparent;box-shadow:0 4px 12px rgba(16,185,129,0.35)}
+.exercise-option.wrong-choice{background:linear-gradient(135deg,#f87171,var(--danger));color:#fff;border-color:transparent;animation:shake 0.4s}
+.exercise-feedback{font-size:13px;margin-top:9px;font-weight:700;display:none}
+.exercise-item.correct .exercise-feedback,
+.exercise-item.wrong .exercise-feedback{display:block;animation:popIn 0.3s var(--ease-spring)}
+.exercise-item.correct .exercise-feedback{color:var(--success)}
+.exercise-item.wrong .exercise-feedback{color:var(--danger)}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+@keyframes popIn{from{opacity:0;transform:scale(0.8)}to{opacity:1;transform:scale(1)}}
+
+/* ── Drag Match ── */
+.drag-match{margin:14px 0}
+.drag-match h4{font-size:14px;font-weight:800;margin-bottom:10px;display:flex;align-items:center;gap:6px}
+.drag-match h4::before{content:'🧩';font-size:13px}
+.match-zone{display:flex;flex-direction:column;gap:10px}
+.match-row{display:flex;align-items:center;gap:10px}
+.match-label{flex:0 0 100px;font-size:14px;font-weight:700;color:var(--text)}
+.match-drop{
+  flex:1;min-height:46px;border:2px dashed var(--border);border-radius:var(--radius-sm);
+  display:flex;align-items:center;justify-content:center;font-size:13.5px;
+  color:var(--text-secondary);transition:var(--transition);font-weight:500;
+}
+.match-drop.hover{border-color:var(--primary);background:var(--primary-light);transform:scale(1.02)}
+.match-drop.matched{border-style:solid;border-color:var(--success);background:var(--success-light);color:var(--text);font-weight:700}
+.match-choices{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.match-chip{
+  padding:9px 17px;border-radius:14px;font-size:14px;background:linear-gradient(135deg,var(--primary-light),#dbeafe);
+  color:var(--primary-deep);cursor:grab;user-select:none;-webkit-user-select:none;
+  touch-action:none;border:1.5px solid transparent;transition:var(--transition);
+  font-weight:700;box-shadow:var(--shadow);
+}
+.match-chip:active{cursor:grabbing}
+.match-chip.used{opacity:0.3;pointer-events:none;transform:scale(0.9)}
+.match-chip.dragging{opacity:0.6;transform:scale(1.1);box-shadow:var(--shadow-lg);z-index:50}
+
+/* ── Drag Sort ── */
+.drag-sort{margin:14px 0}
+.drag-sort h4{font-size:14px;font-weight:800;margin-bottom:10px;display:flex;align-items:center;gap:6px}
+.drag-sort h4::before{content:'🔢';font-size:13px}
+.sort-list{display:flex;flex-direction:column;gap:8px}
+.sort-item{
+  padding:13px 16px;background:var(--card);border:1.5px solid var(--border);
+  border-radius:var(--radius-sm);cursor:grab;user-select:none;
+  -webkit-user-select:none;touch-action:none;font-size:14px;font-weight:600;
+  transition:var(--transition);display:flex;align-items:center;gap:10px;box-shadow:var(--shadow);
+}
+.sort-item:active{cursor:grabbing}
+.sort-item.dragging{opacity:0.5;box-shadow:var(--shadow-lg);transform:scale(1.02)}
+.sort-item.drag-over{border-color:var(--primary);background:var(--primary-light);transform:translateX(4px)}
+.sort-handle{color:#cbd5e1;font-size:18px;flex-shrink:0;letter-spacing:-2px}
+.sort-check-btn{
+  margin-top:11px;padding:10px 22px;border-radius:14px;font-size:14px;
+  font-weight:700;border:none;background:linear-gradient(135deg,var(--primary),var(--purple));
+  color:#fff;cursor:pointer;transition:var(--transition);box-shadow:0 4px 14px rgba(59,130,246,0.3);
+}
+.sort-check-btn:active{transform:scale(0.94)}
+.sort-feedback{margin-top:9px;font-weight:700;font-size:13px;padding:9px 13px;border-radius:10px}
+.sort-feedback.ok{color:var(--success);background:var(--success-light)}
+.sort-feedback.no{color:var(--danger);background:var(--danger-light)}
+
+/* ── Bottom Nav ── */
+.bottom-nav{
+  position:fixed;bottom:0;left:0;right:0;background:rgba(255,255,255,0.9);
+  backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);
+  border-top:1px solid var(--border);display:flex;justify-content:space-around;
+  padding:8px 0 env(safe-area-inset-bottom,8px);z-index:100;
+}
+body.theme-dark .bottom-nav{background:rgba(15,23,42,0.92)}
+.nav-item{
+  display:flex;flex-direction:column;align-items:center;gap:3px;
+  padding:6px 14px;border-radius:14px;cursor:pointer;transition:var(--transition);
+  color:var(--text-secondary);font-size:11px;font-weight:600;border:none;background:none;
+}
+.nav-item.active{color:var(--primary);background:var(--primary-light)}
+.nav-item svg{width:22px;height:22px;transition:var(--transition)}
+.nav-item.active svg{transform:translateY(-2px)}
+
+/* ── Search ── */
+.search-bar{
+  padding:10px 16px;position:sticky;top:57px;z-index:50;
+  background:var(--bg-grad);
+}
+.search-input{
+  width:100%;padding:12px 18px;border-radius:24px;border:1.5px solid var(--border);
+  font-size:14px;background:var(--card);outline:none;transition:var(--transition);
+  -webkit-appearance:none;box-shadow:var(--shadow);
+}
+.search-input:focus{border-color:var(--primary);box-shadow:0 0 0 4px rgba(59,130,246,0.12)}
+
+/* ── Progress Bar ── */
+.progress-bar-wrap{
+  margin:6px 16px 0;padding:8px 0;position:sticky;top:105px;z-index:49;
+  background:var(--bg-grad);
+}
+.progress-bar-outer{
+  width:100%;height:9px;background:rgba(0,0,0,0.06);border-radius:6px;overflow:hidden;
+  box-shadow:inset 0 1px 3px rgba(0,0,0,0.08);
+}
+.progress-bar-inner{
+  height:100%;background:linear-gradient(90deg,var(--success) 0%,var(--primary) 50%,var(--purple) 100%);
+  border-radius:6px;transition:width 0.6s var(--ease-spring);width:0;position:relative;overflow:hidden;
+}
+.progress-bar-inner::after{
+  content:'';position:absolute;top:0;left:0;right:0;bottom:0;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,0.4),transparent);
+  transform:translateX(-100%);animation:shimmer 2s infinite;
+}
+@keyframes shimmer{100%{transform:translateX(100%)}}
+.progress-text{
+  font-size:11.5px;color:var(--text-secondary);margin-top:5px;text-align:right;font-weight:600;
+}
+
+/* ── Responsive ── */
+@media(min-width:768px){
+  body{max-width:720px;margin:0 auto;padding-bottom:40px}
+  .header{border-radius:0}
+  .bottom-nav{max-width:720px;left:50%;transform:translateX(-50%);border-radius:16px 16px 0 0}
+  .grade-tabs,.cat-tabs,.topic-list,.search-bar{padding-left:20px;padding-right:20px}
+  .d3-container{height:360px}
+}
+
+/* ── Utility ── */
+.hidden{display:none!important}
+.no-results{text-align:center;padding:40px 20px;color:var(--text-secondary)}
+.no-results svg{width:48px;height:48px;margin-bottom:12px;opacity:0.4}
+
+/* ── Knowledge Map Modal ── */
+.km-overlay{
+  position:fixed;top:0;left:0;width:100vw;height:100vh;z-index:500;
+  background:rgba(0,0,0,0.5);display:none;align-items:center;justify-content:center;
+}
+.km-overlay.show{display:flex}
+.km-modal{
+  background:var(--card);border-radius:var(--radius);width:92vw;max-width:700px;
+  max-height:85vh;overflow:hidden;display:flex;flex-direction:column;
+  box-shadow:var(--shadow-lg);
+}
+.km-header{
+  padding:14px 18px;border-bottom:1px solid var(--border);
+  display:flex;align-items:center;justify-content:space-between;
+}
+.km-header h3{font-size:16px;font-weight:700}
+.km-close{
+  width:30px;height:30px;border-radius:50%;border:none;background:#f5f6f7;
+  font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center;
+}
+.km-body{padding:16px;overflow:auto;flex:1}
+.km-body canvas{display:block;width:100%}
+
+/* ══ Whimsy 趣味层 ══ */
+
+/* Hero Banner */
+.hero{
+  margin:14px 16px 4px;padding:20px 22px;border-radius:var(--radius);
+  background:linear-gradient(135deg,#3b82f6 0%,#6366f1 45%,#8b5cf6 100%);
+  color:#fff;position:relative;overflow:hidden;box-shadow:0 10px 30px rgba(99,102,241,0.3);
+}
+.hero::before{content:'';position:absolute;top:-60%;right:-20%;width:200px;height:200px;
+  background:radial-gradient(circle,rgba(255,255,255,0.18),transparent 70%);border-radius:50%}
+.hero::after{content:'';position:absolute;bottom:-40%;left:-10%;width:150px;height:150px;
+  background:radial-gradient(circle,rgba(255,255,255,0.12),transparent 70%);border-radius:50%}
+.hero h2{font-size:19px;font-weight:800;margin-bottom:4px;position:relative;z-index:1}
+.hero p{font-size:13px;opacity:0.92;position:relative;z-index:1;line-height:1.5}
+.hero-mascot{position:absolute;right:14px;top:50%;transform:translateY(-50%);
+  font-size:46px;cursor:pointer;transition:var(--transition);user-select:none;z-index:2;
+  filter:drop-shadow(0 4px 8px rgba(0,0,0,0.2))}
+.hero-mascot:active{transform:translateY(-50%) scale(1.25) rotate(12deg)}
+
+/* Mascot 浮动提示气泡 */
+.mascot-bubble{
+  position:fixed;bottom:88px;right:16px;max-width:240px;background:var(--card);
+  border:1.5px solid var(--border);border-radius:16px;padding:12px 15px;font-size:13px;
+  color:var(--text);box-shadow:var(--shadow-lg);z-index:300;line-height:1.5;
+  animation:popIn 0.3s var(--ease-spring);font-weight:500;
+}
+.mascot-bubble::after{content:'';position:absolute;bottom:-8px;right:24px;
+  border-left:8px solid transparent;border-right:8px solid transparent;border-top:8px solid var(--card)}
+.mascot-bubble .mb-close{position:absolute;top:6px;right:8px;font-size:14px;color:var(--text-secondary);cursor:pointer}
+
+/* 成就 Toast */
+.achievement-toast{
+  position:fixed;top:70px;left:50%;transform:translateX(-50%) translateY(-120%);
+  background:linear-gradient(135deg,#fbbf24,#f59e0b);color:#fff;
+  padding:13px 20px;border-radius:16px;font-weight:700;font-size:14px;
+  box-shadow:0 10px 30px rgba(245,158,11,0.45);z-index:600;
+  display:flex;align-items:center;gap:10px;transition:transform 0.5s var(--ease-spring);
+  max-width:90vw;
+}
+.achievement-toast.show{transform:translateX(-50%) translateY(0)}
+.achievement-toast .at-icon{font-size:24px;animation:bounce 0.6s var(--ease-spring) infinite alternate}
+@keyframes bounce{from{transform:translateY(0)}to{transform:translateY(-5px)}}
+
+/* 庆祝彩屑层 */
+.celebrate-layer{position:fixed;inset:0;pointer-events:none;z-index:650;overflow:hidden}
+.confetti{position:absolute;width:10px;height:14px;border-radius:2px;top:-20px;
+  animation:confetti-fall linear forwards}
+@keyframes confetti-fall{
+  0%{transform:translateY(-20px) rotate(0);opacity:1}
+  100%{transform:translateY(105vh) rotate(720deg);opacity:0.9}
+}
+
+/* 按钮波纹 */
+.ripple{position:relative;overflow:hidden}
+.ripple::after{content:'';position:absolute;border-radius:50%;background:rgba(255,255,255,0.5);
+  transform:scale(0);animation:ripple-anim 0.6s ease-out;pointer-events:none}
+@keyframes ripple-anim{to{transform:scale(4);opacity:0}}
+
+/* 浮动鼓励徽章 */
+.float-badge{position:fixed;bottom:90px;left:16px;z-index:200;
+  background:var(--card);border:1.5px solid var(--border);border-radius:30px;
+  padding:8px 14px;font-size:12px;font-weight:700;color:var(--accent-deep);
+  box-shadow:var(--shadow-md);display:flex;align-items:center;gap:6px;
+  cursor:pointer;transition:var(--transition)}
+.float-badge:active{transform:scale(0.92)}
+.float-badge .fb-emoji{font-size:16px}
+
+/* 连续学习 streak */
+.streak-flame{display:inline-flex;align-items:center;gap:3px;font-size:12px;font-weight:700;
+  color:var(--accent-deep);background:var(--accent-light);padding:3px 9px;border-radius:12px}
+
+/* 彩蛋提示 */
+.easter-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.6);z-index:700;
+  display:none;align-items:center;justify-content:center;backdrop-filter:blur(4px)}
+.easter-overlay.show{display:flex;animation:fadeIn 0.3s}
+.easter-card{background:var(--card);border-radius:var(--radius);padding:30px;text-align:center;
+  max-width:320px;box-shadow:var(--shadow-lg);animation:popIn 0.4s var(--ease-spring)}
+.easter-card .ec-emoji{font-size:56px;margin-bottom:12px;animation:spin 3s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.easter-card h3{font-size:18px;font-weight:800;margin-bottom:8px;color:var(--text)}
+.easter-card p{font-size:13px;color:var(--text-secondary);line-height:1.6}
+.easter-card button{margin-top:16px;padding:10px 24px;border:none;border-radius:14px;
+  background:linear-gradient(135deg,var(--primary),var(--purple));color:#fff;font-weight:700;cursor:pointer}
+
+/* 微动画：卡片入场 */
+.topic-card{animation:cardIn 0.4s var(--ease-spring) backwards}
+@keyframes cardIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+</style>
+</head>
+<body class="teachany-middle">
+
+<!-- Header -->
+<header class="header">
+  <div>
+    <h1>📐 初中数学互动教材</h1>
+    <span style="font-size:12px;color:var(--text-secondary)">人教版 · 厦门市</span>
+  </div>
+  <div class="header-actions">
+    <button id="knowledgeMapBtn" class="km-btn">📊 知识图谱</button>
+    <button id="themeBtn" class="theme-btn" title="切换日间/夜间">🌞</button>
+    <span class="badge">七~九年级</span>
+  </div>
+</header>
+
+<!-- Hero -->
+<section class="hero" id="hero">
+  <h2>✨ 让数学变得好玩</h2>
+  <p>点击卡片学知识，做题赢徽章，拖动拼图解锁成就！</p>
+  <span class="hero-mascot" id="mascot">🦊</span>
+</section>
+
+<!-- Search -->
+<div class="search-bar">
+  <input type="search" class="search-input" id="searchInput" placeholder="🔍 搜索知识点...">
+</div>
+
+<!-- Whimsy 浮层 -->
+<div class="achievement-toast" id="achToast"><span class="at-icon">🏆</span><span id="achText"></span></div>
+<div class="celebrate-layer" id="celebrateLayer"></div>
+<div class="float-badge" id="floatBadge"><span class="fb-emoji">🔥</span><span id="streakText">连续学习 1 天</span></div>
+<div class="easter-overlay" id="easterOverlay">
+  <div class="easter-card">
+    <div class="ec-emoji">🎉</div>
+    <h3>你发现了隐藏彩蛋！</h3>
+    <p id="easterText">数学探险家认证成功！所有图形现在会跟你打招呼 👋</p>
+    <button id="easterClose">太酷了！</button>
+  </div>
+</div>
+
+<!-- Progress Bar -->
+<div class="progress-bar-wrap" id="progressBarWrap">
+  <div class="progress-bar-outer">
+    <div class="progress-bar-inner" id="progressFill"></div>
+  </div>
+  <div class="progress-text" id="progressText">开始练习</div>
+</div>
+
+<!-- Grade Tabs -->
+<nav class="grade-tabs" id="gradeTabs">
+  <div class="grade-tab active" data-grade="7">初一（七年级）</div>
+  <div class="grade-tab" data-grade="8">初二（八年级）</div>
+  <div class="grade-tab" data-grade="9">初三（九年级）</div>
+</nav>
+
+<!-- Category Tabs -->
+<nav class="cat-tabs" id="catTabs">
+  <div class="cat-tab active" data-cat="basic">基础内容</div>
+  <div class="cat-tab accent-active" data-cat="key">重点</div>
+  <div class="cat-tab danger-active" data-cat="difficult">难点</div>
+</nav>
+
+<!-- Topic List -->
+<main class="topic-list" id="topicList"></main>
+
+<!-- Bottom Nav -->
+<nav class="bottom-nav">
+  <button class="nav-item active" data-view="all">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg>
+    全部
+  </button>
+  <button class="nav-item" data-view="algebra">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/></svg>
+    代数
+  </button>
+  <button class="nav-item" data-view="geometry">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10"/><path d="M2 12h20"/></svg>
+    几何
+  </button>
+  <button class="nav-item" data-view="stats">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+    统计
+  </button>
+</nav>
+
+<!-- Knowledge Map Modal -->
+<div class="km-overlay" id="kmOverlay">
+  <div class="km-modal">
+    <div class="km-header">
+      <h3>📊 知识图谱</h3>
+      <button class="km-close" id="kmClose">✕</button>
+    </div>
+    <div class="km-body">
+      <canvas id="kmCanvas"></canvas>
+    </div>
+  </div>
+</div>
+
+<script type="module">
+/* Three.js 动态加载（失败不影响其余功能，保证页面可打开）
+   使用国内可访问的 CDN（npmmirror），并提供多 CDN 兜底；
+   不依赖 importmap，兼容老款手机浏览器 */
+let THREE = null, threeReady = false;
+const THREE_CDNS = [
+  'https://registry.npmmirror.com/three/0.160.0/files/build/three.module.js',
+  'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js',
+  'https://unpkg.com/three@0.160.0/build/three.module.js'
+];
+async function loadThree() {
+  for (const url of THREE_CDNS) {
+    try {
+      THREE = await import(/* @vite-ignore */ url);
+      threeReady = true;
+      console.log('✅ Three.js 已加载：', url);
+      return true;
+    } catch (e) {
+      console.warn('CDN 失败，尝试下一个：', url, e.message);
+    }
+  }
+  console.warn('⚠️ Three.js 所有 CDN 均加载失败，3D 图形不可用（其余功能正常）');
+  return false;
+}
+
+/* ═══════════════════════════════════════════════
+   CURRICULUM 数据集 — 集中管理，便于扩展
+   ═══════════════════════════════════════════════ */
+const CURRICULUM = {
+  meta: {
+    version: "1.0",
+    source: "厦门市人教版初中数学教材",
+    grades: ["七年级","八年级","九年级"],
+    subjects: ["代数","几何","统计与概率"]
+  },
+  grades: {
+    7: {
+      name: "七年级（初一）",
+      basic: [
+        {
+          id: "7-b-1",
+          title: "有理数",
+          subject: "algebra",
+          desc: "正整数、0、负整数、正分数、负分数都可以写成分数的形式，这样的数称为有理数。",
+          keyPoints: ["有理数的分类：整数和分数","数轴三要素：原点、正方向、单位长度","相反数：只有符号不同的两个数","绝对值：数轴上表示数a的点与原点的距离"],
+          matchPairs: [
+            {label:"正整数", answer:"1, 2, 3, ..."},
+            {label:"负整数", answer:"-1, -2, -3, ..."},
+            {label:"非正非负", answer:"0"},
+            {label:"正分数", answer:"1/2, 0.3, 3/4"}
+          ],
+          exercises: [
+            {q:"-3的相反数是？",options:["3","-3","0","1/3"],answer:0},
+            {q:"|-5|的值是？",options:["-5","0","5","1/5"],answer:2},
+            {q:"下列哪个数是有理数？",options:["π","√2","0.333...","e"],answer:2}
+          ]
+        },
+        {
+          id: "7-b-2",
+          title: "有理数的加减法",
+          subject: "algebra",
+          desc: "有理数加法法则：同号两数相加，取相同的符号，并把绝对值相加。异号两数相加，绝对值相等时和为0。",
+          keyPoints: ["同号相加：符号不变，绝对值相加","异号相加：取绝对值较大数的符号，绝对值相减","减法转化为加法：减去一个数等于加上它的相反数"],
+          exercises: [
+            {q:"计算：(-3) + (-5) = ?",options:["8","-8","2","-2"],answer:1},
+            {q:"计算：7 - (-2) = ?",options:["5","-5","9","-9"],answer:2},
+            {q:"计算：(-4) + 6 = ?",options:["-10","10","2","-2"],answer:2}
+          ]
+        },
+        {
+          id: "7-b-3",
+          title: "有理数的乘除法",
+          subject: "algebra",
+          desc: "两数相乘，同号得正，异号得负，并把绝对值相乘。任何数与0相乘都得0。",
+          keyPoints: ["乘法法则：同号得正，异号得负","多个有理数相乘：负因数的个数为偶数时积为正","除法是乘法的逆运算"],
+          exercises: [
+            {q:"计算：(-3)×(-4) = ?",options:["-12","12","-7","7"],answer:1},
+            {q:"计算：(-12)÷3 = ?",options:["4","-4","-9","9"],answer:1},
+            {q:"(-2)×3×(-1) = ?",options:["-6","6","-5","5"],answer:1}
+          ]
+        },
+        {
+          id: "7-b-4",
+          title: "有理数的乘方",
+          subject: "algebra",
+          desc: "求n个相同因数a的积的运算叫做乘方，记作aⁿ，a叫做底数，n叫做指数。",
+          keyPoints: ["aⁿ中a是底数，n是指数","正数的任何次幂都是正数","负数的奇次幂是负数，偶次幂是正数"],
+          exercises: [
+            {q:"计算：(-2)³ = ?",options:["-8","8","-6","6"],answer:0},
+            {q:"计算：(-1)²⁰²⁴ = ?",options:["-1","1","2024","-2024"],answer:1},
+            {q:"(-3)² = ?",options:["-9","6","9","-6"],answer:2}
+          ]
+        },
+        {
+          id: "7-b-5",
+          title: "整式的加减",
+          subject: "algebra",
+          desc: "单项式和多项式统称为整式。所含字母相同并且相同字母的指数也相同的项叫做同类项。",
+          keyPoints: ["同类项：字母相同且指数相同","合并同类项：系数相加，字母及指数不变","去括号法则：括号前是+号不变号，-号全变号"],
+          exercises: [
+            {q:"合并同类项：3x+2x = ?",options:["5x","6x","5x²","6x²"],answer:0},
+            {q:"化简：2(a+b)-3(a-b) = ?",options:["-a+5b","-a-b","5a-b","a+5b"],answer:0},
+            {q:"3x²和2x是同类项吗？",options:["是","不是","取决于x","无法判断"],answer:1}
+          ]
+        },
+        {
+          id: "7-b-6",
+          title: "一元一次方程",
+          subject: "algebra",
+          desc: "只含有一个未知数（元），未知数的次数都是1，等号两边都是整式，这样的方程叫做一元一次方程。",
+          keyPoints: ["标准形式：ax+b=0 (a≠0)","解方程步骤：去分母→去括号→移项→合并同类项→系数化为1","移项要变号"],
+          sortSteps: [
+            "去分母（如有分母）",
+            "去括号",
+            "移项（要变号）",
+            "合并同类项",
+            "系数化为1"
+          ],
+          exercises: [
+            {q:"解方程：2x+3=7，x=?",options:["1","2","3","4"],answer:1},
+            {q:"解方程：3x-4=2x+1，x=?",options:["3","4","5","6"],answer:2},
+            {q:"下列哪个是一元一次方程？",options:["x²+1=0","2x+3y=5","3x-1=7","1/x=2"],answer:2}
+          ]
+        },
+        {
+          id: "7-b-7",
+          title: "几何图形初步",
+          subject: "geometry",
+          desc: "从形形色色的物体外形中得出的点、线、面、体称为几何图形。",
+          keyPoints: ["点动成线，线动成面，面动成体","直线、射线、线段的区别","两点确定一条直线","两点之间线段最短"],
+          geoType: "2d",
+          geoDraw: "points",
+          exercises: [
+            {q:"经过两点可以画几条直线？",options:["1条","2条","无数条","0条"],answer:0},
+            {q:"下列哪个是线段AB的长度？",options:["直线AB","射线AB","线段AB","曲线AB"],answer:2},
+            {q:"两点之间什么最短？",options:["直线","曲线","线段","折线"],answer:2}
+          ]
+        },
+        {
+          id: "7-b-8",
+          title: "角",
+          subject: "geometry",
+          desc: "有公共端点的两条射线组成的图形叫做角。这个公共端点是角的顶点，两条射线是角的两条边。",
+          keyPoints: ["角的度量单位：度、分、秒（1°=60′，1′=60″）","周角=360°，平角=180°，直角=90°","余角：两角之和为90°","补角：两角之和为180°"],
+          geoType: "2d",
+          geoDraw: "angle",
+          exercises: [
+            {q:"一个角的补角比它的余角大多少？",options:["45°","60°","90°","180°"],answer:2},
+            {q:"45°角的余角是多少？",options:["45°","90°","135°","30°"],answer:0},
+            {q:"平角等于多少度？",options:["90°","180°","270°","360°"],answer:1}
+          ]
+        },
+        {
+          id: "7-b-9",
+          title: "相交线与平行线",
+          subject: "geometry",
+          desc: "在同一平面内，两条直线的位置关系有两种：相交和平行。",
+          keyPoints: ["对顶角相等","垂线段最短","同位角相等，两直线平行","过直线外一点有且只有一条直线与已知直线平行"],
+          geoType: "2d",
+          geoDraw: "parallel",
+          exercises: [
+            {q:"两条直线相交，对顶角有几个？",options:["1对","2对","3对","4对"],answer:1},
+            {q:"在同一平面内，过直线外一点可以画几条平行线？",options:["0条","1条","2条","无数条"],answer:1},
+            {q:"两条平行线被第三条直线所截，同位角的关系是？",options:["互补","互余","相等","不确定"],answer:2}
+          ]
+        },
+        {
+          id: "7-b-10",
+          title: "平面直角坐标系",
+          subject: "algebra",
+          desc: "在平面内画两条互相垂直、原点重合的数轴，组成平面直角坐标系。",
+          keyPoints: ["水平的数轴称为x轴（横轴），竖直的称为y轴（纵轴）","点的坐标用有序数对(x,y)表示","象限：第一象限(+,+)，第二象限(-,+)，第三象限(-,-)，第四象限(+,-)"],
+          geoType: "2d",
+          geoDraw: "coordinate",
+          exercises: [
+            {q:"点(3,-2)在第几象限？",options:["第一象限","第二象限","第三象限","第四象限"],answer:3},
+            {q:"x轴上的点有什么特征？",options:["x坐标为0","y坐标为0","x=y","x=-y"],answer:1},
+            {q:"点(-1,0)在哪里？",options:["x轴上","y轴上","第一象限","第二象限"],answer:0}
+          ]
+        },
+        {
+          id: "7-b-11",
+          title: "二元一次方程组",
+          subject: "algebra",
+          desc: "每个方程都含有两个未知数，并且含有未知数的项的次数都是1，这样的方程叫做二元一次方程。",
+          keyPoints: ["解法：代入消元法和加减消元法","解的情况：唯一解、无解、无穷多解","应用题中设两个未知数列方程组"],
+          exercises: [
+            {q:"解方程组：x+y=5, x-y=1，则x=?",options:["2","3","4","1"],answer:1},
+            {q:"解方程组：2x+y=7, x-y=-1，则y=?",options:["1","2","3","4"],answer:2},
+            {q:"x+y=3, 2x+2y=6 这个方程组有几个解？",options:["0个","1个","2个","无穷多个"],answer:3}
+          ]
+        },
+        {
+          id: "7-b-12",
+          title: "不等式与不等式组",
+          subject: "algebra",
+          desc: "用不等号(<, >, ≤, ≥, ≠)表示不等关系的式子叫做不等式。",
+          keyPoints: ["不等式性质：两边同加（减）一个数，不等号方向不变","两边同乘（除）正数，不等号方向不变","两边同乘（除）负数，不等号方向改变"],
+          exercises: [
+            {q:"解不等式：2x+1>5，则x的范围是？",options:["x>2","x<2","x>3","x<3"],answer:0},
+            {q:"若a>b，则下列正确的是？",options:["a-1<b-1","-a>-b","2a>2b","a/2<b/2"],answer:2},
+            {q:"不等式-2x>6的解集是？",options:["x>3","x<-3","x>-3","x<3"],answer:1}
+          ]
+        },
+        {
+          id: "7-b-13",
+          title: "数据的收集与整理",
+          subject: "stats",
+          desc: "统计调查的步骤：收集数据→整理数据→描述数据→分析数据。",
+          keyPoints: ["全面调查（普查）和抽样调查","条形图、扇形图、折线图的适用场景","频数和频率的概念"],
+          exercises: [
+            {q:"要了解全校学生的视力情况，最好采用？",options:["普查","抽样调查","逐个询问","以上都不对"],answer:1},
+            {q:"表示各部分占总体百分比最适合用什么图？",options:["条形图","折线图","扇形图","散点图"],answer:2},
+            {q:"频数分布表中，各组频数之和等于？",options:["组数","样本容量","平均数","中位数"],answer:1}
+          ]
+        }
+      ],
+      key: [
+        {
+          id: "7-k-1",
+          title: "有理数运算综合",
+          desc: "混合运算的顺序：先乘方，再乘除，最后加减；同级运算从左到右；有括号先算括号里的。",
+          keyPoints: ["运算顺序口诀：先乘方，后乘除，再加减，有括号先算括号","注意符号变化","运算律灵活运用"],
+          exercises: [
+            {q:"计算：(-2)²+(-3)×2 = ?",options:["-2","-10","2","10"],answer:0},
+            {q:"计算：-1⁴-(-1)³ = ?",options:["0","-2","2","1"],answer:0}
+          ]
+        },
+        {
+          id: "7-k-2",
+          title: "一元一次方程应用",
+          desc: "列方程解应用题的步骤：审题→设未知数→找等量关系→列方程→解方程→检验→作答。",
+          keyPoints: ["行程问题：路程=速度×时间","工程问题：工作量=工作效率×时间","利润问题：利润=售价-进价"],
+          exercises: [
+            {q:"小明买了3本笔记本和2支笔共花了19元，已知每本笔记本5元，每支笔多少元？",options:["1元","2元","3元","4元"],answer:1},
+            {q:"甲乙相距120km，两车同时相向而行，甲速40km/h，乙速60km/h，几小时相遇？",options:["1h","1.2h","1.5h","2h"],answer:1}
+          ]
+        }
+      ],
+      difficult: [
+        {
+          id: "7-d-1",
+          title: "绝对值综合",
+          desc: "含绝对值的方程和不等式需要分类讨论，根据绝对值内式子的正负去掉绝对值符号。",
+          keyPoints: ["|a|=a (a≥0), |a|=-a (a<0)","|x-a|表示数轴上x到a的距离","分类讨论思想"],
+          exercises: [
+            {q:"解方程：|x-2|=3，x的值为？",options:["5","-1","5或-1","无解"],answer:2},
+            {q:"若|a|=5, |b|=3，则a+b的最大值是？",options:["2","8","-8","5"],answer:1}
+          ]
+        },
+        {
+          id: "7-d-2",
+          title: "动点问题初步",
+          desc: "数轴上的动点问题是初一数学的重要难点，需要结合数轴、方程和分类讨论。",
+          keyPoints: ["动点坐标表示：起始点+速度×时间","相遇问题转化为方程","注意动点移动方向"],
+          exercises: [
+            {q:"数轴上点A表示-2，每秒向右移动3个单位，3秒后到达什么位置？",options:["7","-7","-11","11"],answer:0}
+          ]
+        }
+      ]
+    },
+    8: {
+      name: "八年级（初二）",
+      basic: [
+        {
+          id: "8-b-1",
+          title: "三角形",
+          subject: "geometry",
+          desc: "由不在同一条直线上的三条线段首尾顺次相接所组成的图形叫做三角形。",
+          keyPoints: ["三角形内角和等于180°","三角形两边之和大于第三边","三角形具有稳定性"],
+          matchPairs: [
+            {label:"锐角三角形", answer:"三个角都小于90°"},
+            {label:"直角三角形", answer:"有一个角等于90°"},
+            {label:"钝角三角形", answer:"有一个角大于90°"},
+            {label:"等边三角形", answer:"三边相等，三角都是60°"}
+          ],
+          geoType: "2d",
+          geoDraw: "triangle",
+          exercises: [
+            {q:"三角形内角和等于？",options:["90°","180°","270°","360°"],answer:1},
+            {q:"下列哪组线段能组成三角形？",options:["1,2,4","3,4,5","2,2,5","1,3,5"],answer:1},
+            {q:"直角三角形中两个锐角的关系是？",options:["互补","相等","互余","无关"],answer:2}
+          ]
+        },
+        {
+          id: "8-b-2",
+          title: "全等三角形",
+          subject: "geometry",
+          desc: "能够完全重合的两个三角形叫做全等三角形。全等三角形的对应边相等、对应角相等。",
+          keyPoints: ["SSS：三边对应相等","SAS：两边及其夹角对应相等","ASA：两角及其夹边对应相等","AAS：两角及其中一角的对边对应相等","HL：斜边和一条直角边对应相等（仅直角三角形）"],
+          exercises: [
+            {q:"判定全等三角形，下列哪个不是判定方法？",options:["SSS","SAS","AAA","ASA"],answer:2},
+            {q:"两个直角三角形全等可以用什么特殊方法？",options:["SSS","SAS","HL","ASA"],answer:2},
+            {q:"已知AB=DE, ∠A=∠D, AC=DF，判定△ABC≅△DEF的依据是？",options:["SSS","SAS","ASA","AAS"],answer:1}
+          ]
+        },
+        {
+          id: "8-b-3",
+          title: "轴对称",
+          subject: "geometry",
+          desc: "如果一个图形沿一条直线折叠，直线两旁的部分能够互相重合，这个图形叫做轴对称图形。",
+          keyPoints: ["对称轴是任何一对对应点所连线段的垂直平分线","等腰三角形是轴对称图形","线段垂直平分线上的点与这条线段两个端点的距离相等"],
+          geoType: "2d",
+          geoDraw: "symmetry",
+          exercises: [
+            {q:"等腰三角形的对称轴是？",options:["任意一条高","底边上的中线","顶角平分线所在的直线","腰"],answer:2},
+            {q:"线段有几条对称轴？",options:["1条","2条","3条","无数条"],answer:1},
+            {q:"下列哪个不是轴对称图形？",options:["正方形","平行四边形","等边三角形","圆"],answer:1}
+          ]
+        },
+        {
+          id: "8-b-4",
+          title: "整式的乘法",
+          subject: "algebra",
+          desc: "单项式与单项式相乘，把它们的系数、同底数幂分别相乘，对于只在一个单项式里含有的字母则连同它的指数作为积的一个因式。",
+          keyPoints: ["同底数幂相乘：aᵐ·aⁿ=aᵐ⁺ⁿ","幂的乘方：(aᵐ)ⁿ=aᵐⁿ","积的乘方：(ab)ⁿ=aⁿbⁿ"],
+          exercises: [
+            {q:"计算：a³·a² = ?",options:["a⁵","a⁶","a","2a⁵"],answer:0},
+            {q:"计算：(x²)³ = ?",options:["x⁵","x⁶","x⁸","x⁹"],answer:1},
+            {q:"计算：(2x)³ = ?",options:["2x³","6x³","8x³","8x"],answer:2}
+          ]
+        },
+        {
+          id: "8-b-5",
+          title: "因式分解",
+          subject: "algebra",
+          desc: "把一个多项式化成几个整式的积的形式，叫做因式分解。",
+          keyPoints: ["提公因式法","公式法：a²-b²=(a+b)(a-b)","公式法：a²±2ab+b²=(a±b)²","十字相乘法"],
+          sortSteps: [
+            "观察多项式是否有公因式",
+            "提取公因式",
+            "观察剩余部分能否用公式",
+            "应用平方差/完全平方公式",
+            "检查是否分解彻底"
+          ],
+          exercises: [
+            {q:"分解因式：x²-9 = ?",options:["(x-3)²","(x+3)(x-3)","(x-9)(x+1)","x(x-9)"],answer:1},
+            {q:"分解因式：x²+4x+4 = ?",options:["(x+2)²","(x-2)²","(x+4)²","x(x+4)+4"],answer:0},
+            {q:"分解因式：2x²-2 = ?",options:["2(x²-1)","2(x-1)²","2(x+1)(x-1)","(2x+2)(x-1)"],answer:2}
+          ]
+        },
+        {
+          id: "8-b-6",
+          title: "分式",
+          subject: "algebra",
+          desc: "如果A、B表示两个整式，并且B中含有字母，那么式子A/B叫做分式。",
+          keyPoints: ["分式有意义的条件：分母不为0","分式基本性质：分子分母同乘（除）一个不为0的整式，分式值不变","分式运算：通分、约分"],
+          exercises: [
+            {q:"分式1/(x-2)有意义的条件是？",options:["x=2","x≠2","x>2","x<2"],answer:1},
+            {q:"化简：(x²-1)/(x+1) = ?",options:["x+1","x-1","x²-1","1"],answer:1},
+            {q:"分式2/x + 3/x = ?",options:["5/x","6/x²","5/x²","6/x"],answer:0}
+          ]
+        },
+        {
+          id: "8-b-7",
+          title: "二次根式",
+          subject: "algebra",
+          desc: "形如√a (a≥0)的式子叫做二次根式。√a表示非负数a的算术平方根。",
+          keyPoints: ["(√a)² = a (a≥0)","√(a²) = |a|","√a·√b = √(ab) (a≥0,b≥0)","√a/√b = √(a/b) (a≥0,b>0)"],
+          exercises: [
+            {q:"计算：√16 = ?",options:["4","±4","8","2"],answer:0},
+            {q:"化简：√12 = ?",options:["3√2","2√3","4√3","6"],answer:1},
+            {q:"√8 + √2 = ?",options:["√10","3√2","4","2√2"],answer:1}
+          ]
+        },
+        {
+          id: "8-b-8",
+          title: "勾股定理",
+          subject: "geometry",
+          desc: "直角三角形两条直角边的平方和等于斜边的平方。如果直角三角形两直角边分别为a、b，斜边为c，那么a²+b²=c²。",
+          keyPoints: ["勾股定理：a²+b²=c²","勾股定理的逆定理：若a²+b²=c²，则三角形为直角三角形","常见勾股数：3,4,5；5,12,13；8,15,17"],
+          geoType: "3d",
+          geoDraw: "pythagorean",
+          exercises: [
+            {q:"直角三角形的两直角边分别为3和4，斜边为？",options:["5","6","7","√7"],answer:0},
+            {q:"下列哪组数是勾股数？",options:["1,2,3","6,8,10","2,3,4","4,5,6"],answer:1},
+            {q:"若三角形三边长为5,12,13，则这个三角形是？",options:["锐角三角形","直角三角形","钝角三角形","无法判断"],answer:1}
+          ]
+        },
+        {
+          id: "8-b-9",
+          title: "一次函数",
+          subject: "algebra",
+          desc: "一般地，形如y=kx+b（k、b是常数，k≠0）的函数叫做一次函数。当b=0时，y=kx叫做正比例函数。",
+          keyPoints: ["k>0时，y随x增大而增大；k<0时，y随x增大而减小","b是直线与y轴交点的纵坐标（y轴截距）","k的绝对值越大，直线越陡","两条直线平行⇔k₁=k₂且b₁≠b₂"],
+          matchPairs: [
+            {label:"k>0", answer:"y随x增大而增大"},
+            {label:"k<0", answer:"y随x增大而减小"},
+            {label:"b>0", answer:"与y轴交于正半轴"},
+            {label:"b=0", answer:"经过原点"}
+          ],
+          geoType: "2d",
+          geoDraw: "linear",
+          exercises: [
+            {q:"一次函数y=2x+1的图象经过第几象限？",options:["一、二、三","一、二、四","一、三、四","二、三、四"],answer:0},
+            {q:"y=-x+3中，y随x的增大而？",options:["增大","减小","不变","先增后减"],answer:1},
+            {q:"正比例函数y=kx的图象一定经过哪个点？",options:["(0,1)","(1,0)","(0,0)","(1,1)"],answer:2}
+          ]
+        },
+        {
+          id: "8-b-10",
+          title: "数据的分析",
+          subject: "stats",
+          desc: "平均数、中位数、众数和方差是描述数据集中趋势和离散程度的重要统计量。",
+          keyPoints: ["平均数：所有数据之和÷数据个数","中位数：数据排序后中间位置的数","众数：出现次数最多的数据","方差：各数据与平均数差的平方的平均数"],
+          exercises: [
+            {q:"数据1,2,3,4,5的中位数是？",options:["2","3","4","5"],answer:1},
+            {q:"数据1,2,2,3,4的众数是？",options:["1","2","3","4"],answer:1},
+            {q:"方差越大说明数据越？",options:["集中","分散","稳定","接近平均数"],answer:1}
+          ]
+        }
+      ],
+      key: [
+        {
+          id: "8-k-1",
+          title: "全等三角形证明",
+          desc: "全等三角形的证明是初中几何的核心，需要掌握五种判定方法并能灵活选用。",
+          keyPoints: ["从已知条件出发选择最合适的判定方法","注意隐含条件：公共边、公共角、对顶角","书写格式：在△...和△...中"],
+          exercises: [
+            {q:"如图，AB=CD, AD=CB，能判定△ABD≅△CDB吗？依据是？",options:["能，SSS","能，SAS","不能","能，ASA"],answer:0},
+            {q:"两直角三角形斜边相等，一条直角边对应相等，判定全等的依据是？",options:["SSS","SAS","HL","AAS"],answer:2}
+          ]
+        },
+        {
+          id: "8-k-2",
+          title: "一次函数综合应用",
+          desc: "一次函数是初中阶段最重要的函数，是理解函数概念的基石。",
+          keyPoints: ["用待定系数法求一次函数解析式","一次函数与一元一次方程、一元一次不等式的联系","一次函数的实际应用：行程、费用等问题"],
+          exercises: [
+            {q:"已知一次函数y=kx+b过点(0,2)和(1,5)，则k=?",options:["2","3","4","5"],answer:1},
+            {q:"两直线y=2x+1与y=2x-3的关系是？",options:["相交","平行","重合","垂直"],answer:1}
+          ]
+        }
+      ],
+      difficult: [
+        {
+          id: "8-d-1",
+          title: "勾股定理应用",
+          desc: "勾股定理在实际问题中的应用需要建立直角三角形模型，将实际问题转化为数学问题。",
+          keyPoints: ["最短路径问题：展开立体图形为平面","折叠问题：利用轴对称构造直角三角形","测量问题：构造直角三角形"],
+          geoType: "3d",
+          geoDraw: "pythagorean",
+          exercises: [
+            {q:"一个长方体长3宽4高12，从顶点A到对角顶点B的最短距离是？",options:["13","15","√153","19"],answer:0},
+            {q:"一根竹竿长10米，折断后顶端落在离底端6米处，折断处离地面多高？",options:["3.2m","4m","6.4m","8m"],answer:2}
+          ]
+        },
+        {
+          id: "8-d-2",
+          title: "因式分解综合",
+          desc: "需要综合运用提公因式法、公式法和十字相乘法等多种方法进行因式分解。",
+          keyPoints: ["先提公因式，再看能否用公式","分组分解法","十字相乘法分解二次三项式"],
+          exercises: [
+            {q:"分解因式：x³-xy² = ?",options:["x(x-y)²","x(x+y)(x-y)","x(x²-y²)","(x-y)(x²+xy+y²)"],answer:1},
+            {q:"分解因式：x²+5x+6 = ?",options:["(x+2)(x+3)","(x-2)(x-3)","(x+1)(x+6)","(x-1)(x+6)"],answer:0}
+          ]
+        }
+      ]
+    },
+    9: {
+      name: "九年级（初三）",
+      basic: [
+        {
+          id: "9-b-1",
+          title: "一元二次方程",
+          subject: "algebra",
+          desc: "等号两边都是整式，只含有一个未知数（一元），并且未知数的最高次数是2（二次）的方程，叫做一元二次方程。一般形式：ax²+bx+c=0(a≠0)。",
+          keyPoints: ["求根公式：x=[-b±√(b²-4ac)]/2a","判别式Δ=b²-4ac：Δ>0有两个不等实根；Δ=0有两个相等实根；Δ<0无实根","解法：直接开平方法、配方法、公式法、因式分解法"],
+          exercises: [
+            {q:"方程x²-4=0的解是？",options:["x=2","x=±2","x=4","x=±4"],answer:1},
+            {q:"方程x²+2x+1=0的判别式Δ=?",options:["0","1","2","4"],answer:0},
+            {q:"方程x²-5x+6=0的解是？",options:["x=2,3","x=-2,-3","x=1,6","x=-1,-6"],answer:0}
+          ]
+        },
+        {
+          id: "9-b-2",
+          title: "二次函数",
+          subject: "algebra",
+          desc: "一般地，形如y=ax²+bx+c（a,b,c是常数，a≠0）的函数叫做二次函数。",
+          keyPoints: ["顶点坐标：(-b/2a, (4ac-b²)/4a)","对称轴：x=-b/2a","a>0开口向上，有最小值；a<0开口向下，有最大值","顶点式：y=a(x-h)²+k，顶点(h,k)"],
+          matchPairs: [
+            {label:"a>0", answer:"开口向上"},
+            {label:"a<0", answer:"开口向下"},
+            {label:"Δ>0", answer:"与x轴有两个交点"},
+            {label:"Δ=0", answer:"与x轴有一个交点（相切）"}
+          ],
+          geoType: "2d",
+          geoDraw: "parabola",
+          exercises: [
+            {q:"二次函数y=x²-2x+3的对称轴是？",options:["x=1","x=-1","x=2","x=-2"],answer:0},
+            {q:"y=-(x-1)²+2的顶点坐标是？",options:["(1,2)","(-1,2)","(1,-2)","(-1,-2)"],answer:0},
+            {q:"y=2x²+1的开口方向是？",options:["向上","向下","向左","向右"],answer:0}
+          ]
+        },
+        {
+          id: "9-b-3",
+          title: "旋转",
+          subject: "geometry",
+          desc: "把一个平面图形绕着平面内某一点O转动一个角度，叫做图形的旋转。点O叫做旋转中心。旋转体：矩形绕一边旋转得圆柱，直角三角形绕直角边旋转得圆锥。",
+          keyPoints: ["对应点到旋转中心的距离相等","对应点与旋转中心连线所成的角等于旋转角","旋转前后的图形全等","旋转中心、旋转方向、旋转角度是旋转三要素","矩形绕轴旋转→圆柱","直角三角形绕直角边旋转→圆锥"],
+          geoType: "2d",
+          geoDraw: "rotation",
+          geoType2: "3d",
+          geoDraw2: "cylinder",
+          exercises: [
+            {q:"一个图形绕某点旋转多少度能与自身重合？这跟什么有关？",options:["45°","90°","180°","取决于图形"],answer:3},
+            {q:"旋转前后的两个图形是什么关系？",options:["相似","全等","面积相等","周长相等"],answer:1},
+            {q:"等边三角形绕中心旋转多少度能与自身重合？",options:["60°","120°","180°","90°"],answer:1}
+          ]
+        },
+        {
+          id: "9-b-4",
+          title: "圆",
+          subject: "geometry",
+          desc: "在一个平面内，线段OA绕它固定的一个端点O旋转一周，另一个端点A所形成的图形叫做圆。",
+          keyPoints: ["垂径定理：垂直于弦的直径平分弦，并且平分弦所对的两条弧","圆周角定理：同弧所对的圆周角等于圆心角的一半","切线的判定：经过半径外端且垂直于该半径的直线"],
+          geoType: "3d",
+          geoDraw: "sphere",
+          exercises: [
+            {q:"圆的周长公式是？",options:["C=πr","C=2πr","C=πr²","C=2πr²"],answer:1},
+            {q:"同弧所对的圆周角是圆心角的？",options:["相等","一半","两倍","三倍"],answer:1},
+            {q:"圆的面积公式是？",options:["S=πr","S=2πr","S=πr²","S=2πr²"],answer:2}
+          ]
+        },
+        {
+          id: "9-b-5",
+          title: "相似三角形",
+          subject: "geometry",
+          desc: "对应角相等、对应边成比例的两个三角形叫做相似三角形。",
+          keyPoints: ["判定：两角对应相等(AA)；两边对应成比例且夹角相等(SAS)；三边对应成比例(SSS)","相似比（相似系数）","相似三角形对应高的比、中线的比、角平分线的比都等于相似比","面积比等于相似比的平方"],
+          exercises: [
+            {q:"两个相似三角形的面积比是1:4，则相似比是？",options:["1:2","1:4","1:8","1:16"],answer:0},
+            {q:"下列哪个条件不能判定三角形相似？",options:["两角对应相等","两边成比例且夹角相等","三边成比例","两边成比例"],answer:3},
+            {q:"相似三角形对应中线的比等于？",options:["面积比","相似比","相似比的平方","周长比"],answer:1}
+          ]
+        },
+        {
+          id: "9-b-6",
+          title: "锐角三角函数",
+          subject: "algebra",
+          desc: "在Rt△ABC中，∠C=90°，sinA=∠A的对边/斜边，cosA=∠A的邻边/斜边，tanA=∠A的对边/∠A的邻边。",
+          keyPoints: ["sin30°=1/2, sin45°=√2/2, sin60°=√3/2","cos30°=√3/2, cos45°=√2/2, cos60°=1/2","tan30°=√3/3, tan45°=1, tan60°=√3","sin²A+cos²A=1"],
+          exercises: [
+            {q:"sin30°的值是？",options:["1/2","√2/2","√3/2","1"],answer:0},
+            {q:"tan45°的值是？",options:["0","1/2","√3/3","1"],answer:3},
+            {q:"在Rt△ABC中，∠C=90°，AB=10，BC=6，则sinA=?",options:["3/5","4/5","3/4","4/3"],answer:0}
+          ]
+        },
+        {
+          id: "9-b-7",
+          title: "概率初步",
+          subject: "stats",
+          desc: "在一定条件下，可能发生也可能不发生的事件叫做随机事件。",
+          keyPoints: ["P(必然事件)=1，P(不可能事件)=0","古典概型：P(A)=m/n（m为事件A包含的结果数，n为所有可能结果数）","用列举法（列表法、树状图法）求概率"],
+          exercises: [
+            {q:"掷一枚均匀骰子，点数为3的概率是？",options:["1/3","1/6","1/2","1/4"],answer:1},
+            {q:"从一副扑克牌（54张）中抽到大王的概率是？",options:["1/54","1/27","1/13","1/52"],answer:0},
+            {q:"同时抛两枚硬币，一正一反的概率是？",options:["1/4","1/3","1/2","2/3"],answer:2}
+          ]
+        },
+        {
+          id: "9-b-8",
+          title: "反比例函数",
+          subject: "algebra",
+          desc: "一般地，形如y=k/x（k为常数，k≠0）的函数叫做反比例函数。",
+          keyPoints: ["k>0时，图象在一、三象限；k<0时，在二、四象限","在每个象限内，y随x增大而减小（k>0）或增大（k<0）","图象是双曲线，两支关于原点对称","|k|越大，曲线离原点越远"],
+          geoType: "2d",
+          geoDraw: "hyperbola",
+          exercises: [
+            {q:"反比例函数y=6/x的图象在第几象限？",options:["一、二","一、三","二、四","三、四"],answer:1},
+            {q:"反比例函数y=-2/x，当x>0时，y随x增大而？",options:["增大","减小","不变","无法确定"],answer:0},
+            {q:"点(2,3)在反比例函数y=k/x上，则k=?",options:["1.5","5","6","2/3"],answer:2}
+          ]
+        }
+      ],
+      key: [
+        {
+          id: "9-k-1",
+          title: "二次函数综合",
+          desc: "二次函数是初中数学的巅峰内容，综合了方程、不等式和几何知识。",
+          keyPoints: ["二次函数与一元二次方程的关系","二次函数的最值问题","二次函数与几何综合（面积、距离等）"],
+          exercises: [
+            {q:"二次函数y=x²-4x+3与x轴的交点个数是？",options:["0个","1个","2个","3个"],answer:2},
+            {q:"y=-x²+2x+3的最大值是？",options:["3","4","2","-4"],answer:1}
+          ]
+        },
+        {
+          id: "9-k-2",
+          title: "圆综合",
+          desc: "圆的性质综合运用是中考的必考内容，涉及角度计算、切线证明等。",
+          keyPoints: ["切线的性质与判定","与圆有关的计算：弧长、扇形面积","圆与三角形（外接圆、内切圆）"],
+          geoType: "2d",
+          geoDraw: "circle",
+          geoType2: "3d",
+          geoDraw2: "cone",
+          exercises: [
+            {q:"半径为R的圆的弧长公式（圆心角n°）是？",options:["nπR/180","nπR/360","nπR²/180","2nπR/180"],answer:0},
+            {q:"扇形面积公式（圆心角n°）是？",options:["nπR/180","nπR²/360","nπR²/180","nπR/360"],answer:1}
+          ]
+        }
+      ],
+      difficult: [
+        {
+          id: "9-d-1",
+          title: "二次函数压轴题",
+          desc: "二次函数综合题是中考压轴题的常客，涉及动点、面积最值、存在性等问题。",
+          keyPoints: ["动点坐标用参数表示","面积最值转化为二次函数最值","存在性问题分类讨论"],
+          exercises: [
+            {q:"二次函数y=x²-2x-3的顶点坐标是？",options:["(1,-4)","(-1,-4)","(1,4)","(-1,4)"],answer:0},
+            {q:"y=x²+bx+c过点(0,-3)和(2,1)，则b+c=?",options:["-3","-1","0","2"],answer:0}
+          ]
+        },
+        {
+          id: "9-d-2",
+          title: "相似与三角函数综合",
+          desc: "将相似三角形与锐角三角函数结合，解决实际测量问题和几何证明。",
+          keyPoints: ["利用相似测高","解直角三角形的实际应用","方位角问题"],
+          exercises: [
+            {q:"在Rt△ABC中，∠C=90°，sinA=3/5，则tanA=?",options:["3/4","4/3","3/5","4/5"],answer:0},
+            {q:"一个斜坡的坡度是1:√3，则坡角为？",options:["30°","45°","60°","15°"],answer:0}
+          ]
+        }
+      ]
+    }
+  }
+};
+
+/* ═══════════════════════════════════════════════
+   APP STATE
+   ═══════════════════════════════════════════════ */
+let state = {
+  currentGrade: 7,
+  currentCat: 'basic',
+  currentSubject: 'all',
+  searchQuery: '',
+  expandedCards: new Set(),
+  exerciseResults: {},
+  matchResults: {},
+  active3D: null,
+  progress: JSON.parse(localStorage.getItem('mathProgress') || '{}')
+};
+
+function saveProgress() {
+  localStorage.setItem('mathProgress', JSON.stringify(state.progress));
+}
+
+function updateProgress(topicId, correct) {
+  if (!state.progress[topicId]) {
+    state.progress[topicId] = { correct: 0, total: 0 };
+  }
+  state.progress[topicId].total++;
+  if (correct) state.progress[topicId].correct++;
+  saveProgress();
+  updateProgressBar();
+}
+
+function updateProgressBar() {
+  const bar = document.getElementById('progressFill');
+  const text = document.getElementById('progressText');
+  if (!bar || !text) return;
+  let totalCorrect = 0, totalAll = 0;
+  Object.values(state.progress).forEach(p => {
+    totalCorrect += p.correct;
+    totalAll += p.total;
+  });
+  const pct = totalAll > 0 ? Math.round((totalCorrect / totalAll) * 100) : 0;
+  bar.style.width = pct + '%';
+  text.textContent = totalAll > 0 ? `${totalCorrect}/${totalAll} (${pct}%)` : '开始练习';
+}
+
+/* ═══════════════════════════════════════════════
+   RENDER
+   ═══════════════════════════════════════════════ */
+const topicList = document.getElementById('topicList');
+
+function getFilteredTopics() {
+  const gradeData = CURRICULUM.grades[state.currentGrade];
+  let topics = [];
+  if (state.currentCat === 'basic') topics = gradeData.basic || [];
+  else if (state.currentCat === 'key') topics = gradeData.key || [];
+  else if (state.currentCat === 'difficult') topics = gradeData.difficult || [];
+
+  if (state.currentSubject !== 'all') {
+    topics = topics.filter(t => t.subject === state.currentSubject);
+  }
+
+  if (state.searchQuery.trim()) {
+    const q = state.searchQuery.trim().toLowerCase();
+    topics = topics.filter(t =>
+      t.title.toLowerCase().includes(q) ||
+      t.desc.toLowerCase().includes(q) ||
+      (t.keyPoints && t.keyPoints.some(k => k.toLowerCase().includes(q)))
+    );
+  }
+
+  return topics;
+}
+
+function getCatClass(cat) {
+  if (cat === 'key') return 'accent-active';
+  if (cat === 'difficult') return 'danger-active';
+  return '';
+}
+
+function getCatBadgeClass(cat) {
+  if (cat === 'key') return 'badge-key';
+  if (cat === 'difficult') return 'badge-difficult';
+  return 'badge-basic';
+}
+
+function getCatBadgeText(cat) {
+  if (cat === 'key') return '重点';
+  if (cat === 'difficult') return '难点';
+  return '基础';
+}
+
+function renderTopicCard(topic, cat) {
+  const isOpen = state.expandedCards.has(topic.id);
+  const badgeClass = getCatBadgeClass(cat);
+  const badgeText = getCatBadgeText(cat);
+  const subjectLabel = topic.subject === 'algebra' ? '代数' : topic.subject === 'geometry' ? '几何' : '统计';
+
+  let keyPointsHTML = '';
+  if (topic.keyPoints && topic.keyPoints.length) {
+    keyPointsHTML = `
+      <div class="key-points">
+        <h4>📌 关键要点</h4>
+        <ul>${topic.keyPoints.map(k => `<li>${k}</li>`).join('')}</ul>
+      </div>`;
+  }
+
+  // Geo visualization
+  let geoHTML = '';
+  if (topic.geoType === '2d' && topic.geoDraw) {
+    geoHTML = `
+      <div class="geo-container" id="geo-${topic.id}" data-draw="${topic.geoDraw}" style="height:220px">
+        <button class="geo-close" onclick="toggleFullscreenGeo('geo-${topic.id}')">✕</button>
+        <div class="geo-hint">🖐 双指缩放 · 拖动平移</div>
+        <canvas></canvas>
+      </div>`;
+  } else if (topic.geoType === '3d' && topic.geoDraw) {
+    geoHTML = `
+      <div class="d3-container" id="d3-${topic.id}" data-draw="${topic.geoDraw}">
+        <div class="d3-hint">🖐 拖动旋转 · 双指缩放</div>
+      </div>`;
+  }
+  // Secondary geo (e.g. 2D + 3D combo)
+  if (topic.geoType2 === '3d' && topic.geoDraw2) {
+    geoHTML += `
+      <div class="d3-container" id="d3-${topic.id}-2" data-draw="${topic.geoDraw2}" style="margin-top:8px">
+        <div class="d3-hint">🖐 拖动旋转 · 双指缩放</div>
+      </div>`;
+  }
+
+  // Exercises
+  let exercisesHTML = '';
+  if (topic.exercises && topic.exercises.length) {
+    exercisesHTML = `
+      <div class="exercises">
+        <h4>✏️ 练习题（${topic.exercises.length}题）</h4>
+        ${topic.exercises.map((ex, i) => {
+          const exKey = `${topic.id}-${i}`;
+          const result = state.exerciseResults[exKey];
+          let itemClass = '';
+          let feedbackText = '';
+          const praise = ['✅ 太棒了，答对了！','🎉 漂亮！完全正确','🌟 你真聪明，对了！','💡 答对啦，继续保持！'];
+          const correctMsg = praise[Math.floor(Math.random()*praise.length)];
+          if (result === 'correct') { itemClass = 'correct'; feedbackText = correctMsg; }
+          else if (result === 'wrong') { itemClass = 'wrong'; feedbackText = '💪 再想想～正确答案是：' + ex.options[ex.answer]; }
+          return `
+            <div class="exercise-item ${itemClass}" id="ex-${exKey}">
+              <div class="exercise-q">${i+1}. ${ex.q}</div>
+              <div class="exercise-options">
+                ${ex.options.map((opt, oi) => {
+                  let optClass = '';
+                  if (result && oi === ex.answer) optClass = 'correct-choice';
+                  else if (result === 'wrong' && state[`exSelected_${exKey}`] === oi) optClass = 'wrong-choice';
+                  else if (state[`exSelected_${exKey}`] === oi) optClass = 'selected';
+                  return `<span class="exercise-option ${optClass}" data-ex="${exKey}" data-oi="${oi}">${String.fromCharCode(65+oi)}. ${opt}</span>`;
+                }).join('')}
+              </div>
+              <div class="exercise-feedback">${feedbackText}</div>
+            </div>`;
+        }).join('')}
+      </div>`;
+  }
+
+  // Drag match
+  let matchHTML = '';
+  if (topic.matchPairs && topic.matchPairs.length) {
+    matchHTML = `
+      <div class="drag-match" id="match-${topic.id}">
+        <h4>🧩 拖动匹配</h4>
+        <div class="match-zone">
+          ${topic.matchPairs.map((pair, i) => `
+            <div class="match-row">
+              <span class="match-label">${pair.label}</span>
+              <div class="match-drop" data-match="${topic.id}-${i}" data-answer="${pair.answer}">
+                ${state.matchResults[`${topic.id}-${i}`] || '拖放到这里'}
+              </div>
+            </div>
+          `).join('')}
+        </div>
+        <div class="match-choices">
+          ${topic.matchPairs.map((pair, i) => {
+            const chipId = `chip-${topic.id}-${i}`;
+            const isUsed = Object.values(state.matchResults).includes(pair.answer);
+            return `<span class="match-chip ${isUsed ? 'used' : ''}" id="${chipId}" data-value="${pair.answer}" draggable="true">${pair.answer}</span>`;
+          }).join('')}
+        </div>
+      </div>`;
+  }
+
+  // Drag sort
+  let sortHTML = '';
+  if (topic.sortSteps && topic.sortSteps.length) {
+    sortHTML = `
+      <div class="drag-sort" id="sort-${topic.id}">
+        <h4>🔢 拖动排序 — 请按正确顺序排列</h4>
+        <div class="sort-list">
+          ${topic.sortSteps.map((step, i) => `
+            <div class="sort-item" draggable="true" data-sort="${topic.id}" data-idx="${i}">
+              <span class="sort-handle">⋮⋮</span>
+              <span>${step}</span>
+            </div>
+          `).join('')}
+        </div>
+        <button class="sort-check-btn" data-sort="${topic.id}">✅ 检查排序</button>
+        <div class="sort-feedback" id="sort-fb-${topic.id}" style="display:none;margin-top:8px;font-weight:600;"></div>
+      </div>`;
+  }
+
+  return `
+    <div class="topic-card ${isOpen ? 'open' : ''}" id="card-${topic.id}" data-cat="${cat}">
+      <div class="topic-header" data-topic="${topic.id}">
+        <div class="topic-info">
+          <div class="topic-title">${topic.title}</div>
+          <div class="topic-subtitle">${subjectLabel}</div>
+        </div>
+        <div class="topic-badges">
+          <span class="topic-badge ${badgeClass}">${badgeText}</span>
+        </div>
+        <div class="chevron">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <polyline points="6 9 12 15 18 9"></polyline>
+          </svg>
+        </div>
+      </div>
+      <div class="topic-body">
+        <div class="topic-desc">${topic.desc}</div>
+        ${keyPointsHTML}
+        ${geoHTML}
+        ${matchHTML}
+        ${sortHTML}
+        ${exercisesHTML}
+      </div>
+    </div>`;
+}
+
+function renderAll() {
+  const topics = getFilteredTopics();
+  if (topics.length === 0) {
+    topicList.innerHTML = `
+      <div class="no-results">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <p>未找到匹配的知识点</p>
+        <p style="font-size:13px;color:var(--text-secondary);margin-top:4px">试试换个关键词或切换年级</p>
+      </div>`;
+    return;
+  }
+  topicList.innerHTML = topics.map(t => renderTopicCard(t, state.currentCat)).join('');
+
+  // Init geo canvases and 3D
+  requestAnimationFrame(() => {
+    initAllGeo();
+    initAll3D();
+    initMatchEvents();
+    initSortEvents();
+  });
+}
+
+/* ═══════════════════════════════════════════════
+   2D GEO CANVAS (双指缩放 + 拖动)
+   ═══════════════════════════════════════════════ */
+const geoCanvases = new Map();
+
+function initAllGeo() {
+  document.querySelectorAll('.geo-container').forEach(container => {
+    if (geoCanvases.has(container.id)) return;
+    const canvas = container.querySelector('canvas');
+    if (!canvas) return;
+    const drawType = container.dataset.draw;
+    const ctx = canvas.getContext('2d');
+    const geo = {
+      container, canvas, ctx, drawType,
+      scale: 1, offsetX: 0, offsetY: 0,
+      pinchStartDist: 0, pinchStartScale: 1,
+      dragStart: null, isDragging: false,
+      lastTouchTime: 0
+    };
+    resizeGeoCanvas(geo);
+    geoCanvases.set(container.id, geo);
+    drawGeo(geo);
+    setupGeoTouch(geo);
+  });
+}
+
+function resizeGeoCanvas(geo) {
+  const rect = geo.container.getBoundingClientRect();
+  const dpr = window.devicePixelRatio || 1;
+  geo.canvas.width = rect.width * dpr;
+  geo.canvas.height = rect.height * dpr;
+  geo.canvas.style.width = rect.width + 'px';
+  geo.canvas.style.height = rect.height + 'px';
+  geo.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  geo.w = rect.width;
+  geo.h = rect.height;
+}
+
+function drawGeo(geo) {
+  const { ctx, w, h, drawType, scale, offsetX, offsetY } = geo;
+  ctx.clearRect(0, 0, w, h);
+
+  ctx.save();
+  ctx.translate(w/2 + offsetX, h/2 + offsetY);
+  ctx.scale(scale, scale);
+  ctx.strokeStyle = '#4A90D9';
+  ctx.fillStyle = 'rgba(74,144,217,0.08)';
+  ctx.lineWidth = 2;
+  ctx.lineCap = 'round';
+  ctx.lineJoin = 'round';
+  ctx.font = '14px -apple-system, sans-serif';
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+
+  const size = Math.min(w, h) * 0.35;
+
+  switch(drawType) {
+    case 'triangle':
+      drawTriangle(ctx, size);
+      break;
+    case 'angle':
+      drawAngle(ctx, size);
+      break;
+    case 'parallel':
+      drawParallel(ctx, size);
+      break;
+    case 'coordinate':
+      drawCoordinate(ctx, size);
+      break;
+    case 'circle':
+      drawCircleGeo(ctx, size);
+      break;
+    case 'symmetry':
+      drawSymmetry(ctx, size);
+      break;
+    case 'linear':
+      drawLinear(ctx, size);
+      break;
+    case 'parabola':
+      drawParabola(ctx, size);
+      break;
+    case 'hyperbola':
+      drawHyperbola(ctx, size);
+      break;
+    case 'rotation':
+      drawRotation(ctx, size);
+      break;
+    case 'points':
+      drawPoints(ctx, size);
+      break;
+  }
+
+  ctx.restore();
+}
+
+function drawTriangle(ctx, s) {
+  ctx.beginPath();
+  ctx.moveTo(0, -s*0.7);
+  ctx.lineTo(-s*0.8, s*0.5);
+  ctx.lineTo(s*0.8, s*0.5);
+  ctx.closePath();
+  ctx.fill();
+  ctx.stroke();
+  // Labels
+  ctx.fillStyle = '#2c3e50';
+  ctx.fillText('A', 0, -s*0.8);
+  ctx.fillText('B', -s*0.9, s*0.65);
+  ctx.fillText('C', s*0.9, s*0.65);
+  // Angle mark
+  ctx.fillStyle = '#4A90D9';
+  ctx.fillText('∠A+∠B+∠C=180°', 0, s*0.15);
+}
+
+function drawAngle(ctx, s) {
+  // Two rays
+  ctx.beginPath();
+  ctx.moveTo(0, 0);
+  ctx.lineTo(s*0.9, 0);
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.moveTo(0, 0);
+  ctx.lineTo(s*0.45, -s*0.75);
+  ctx.stroke();
+  // Arc
+  ctx.beginPath();
+  ctx.arc(0, 0, s*0.25, -Math.PI/3, 0);
+  ctx.strokeStyle = '#F5A623';
+  ctx.stroke();
+  ctx.strokeStyle = '#4A90D9';
+  // Labels
+  ctx.fillStyle = '#2c3e50';
+  ctx.fillText('O', -12, 16);
+  ctx.fillText('A', s*0.95, 12);
+  ctx.fillText('B', s*0.5, -s*0.82);
+  ctx.fillStyle = '#F5A623';
+  ctx.fillText('∠AOB', s*0.3, -s*0.15);
+}
+
+function drawParallel(ctx, s) {
+  // Line 1
+  ctx.beginPath();
+  ctx.moveTo(-s*0.9, -s*0.4);
+  ctx.lineTo(s*0.9, -s*0.4);
+  ctx.stroke();
+  ctx.fillStyle = '#2c3e50';
+  ctx.fillText('l₁', s*0.95, -s*0.5);
+  // Line 2
+  ctx.beginPath();
+  ctx.moveTo(-s*0.9, s*0.4);
+  ctx.lineTo(s*0.9, s*0.4);
+  ctx.stroke();
+  ctx.fillText('l₂', s*0.95, s*0.3);
+  // Transversal
+  ctx.beginPath();
+  ctx.moveTo(-s*0.3, -s*0.7);
+  ctx.lineTo(s*0.3, s*0.7);
+  ctx.strokeStyle = '#E74C3C';
+  ctx.stroke();
+  ctx.strokeStyle = '#4A90D9';
+  // Angle marks
+  ctx.fillStyle = '#E74C3C';
+  ctx.font = '11px -apple-system, sans-serif';
+  ctx.fillText('同位角', s*0.1, -s*0.28);
+  ctx.fillText('相等', s*0.1, s*0.2);
+}
+
+function drawCoordinate(ctx, s) {
+  // Axes
+  ctx.beginPath();
+  ctx.moveTo(-s, 0); ctx.lineTo(s, 0);
+  ctx.moveTo(0, -s); ctx.lineTo(0, s);
+  ctx.stroke();
+  // Arrows
+  ctx.fillStyle = '#2c3e50';
+  ctx.fillText('x', s-10, 14);
+  ctx.fillText('y', 10, -s+10);
+  ctx.fillText('O', -10, 14);
+  // Grid
+  ctx.strokeStyle = '#e8ecf0';
+  ctx.lineWidth = 0.5;
+  for (let i = -s; i <= s; i += s/5) {
+    ctx.beginPath(); ctx.moveTo(i, -s); ctx.lineTo(i, s); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(-s, i); ctx.lineTo(s, i); ctx.stroke();
+  }
+  ctx.strokeStyle = '#4A90D9';
+  ctx.lineWidth = 2;
+  // Points
+  const points = [[s*0.4,s*0.3],[s*0.2,-s*0.5],[-s*0.5,s*0.3],[-s*0.3,-s*0.4]];
+  const labels = ['(2,1.5)','(1,-2.5)','(-2.5,1.5)','(-1.5,-2)'];
+  points.forEach(([px, py], i) => {
+    ctx.fillStyle = '#F5A623';
+    ctx.beginPath(); ctx.arc(px, py, 4, 0, Math.PI*2); ctx.fill();
+    ctx.fillStyle = '#2c3e50';
+    ctx.fillText(labels[i], px+18, py-6);
+    ctx.fillStyle = '#F5A623';
+  });
+}
+
+function drawCircleGeo(ctx, s) {
+  // Circle
+  ctx.beginPath();
+  ctx.arc(0, 0, s*0.6, 0, Math.PI*2);
+  ctx.fill();
+  ctx.stroke();
+  // Center
+  ctx.fillStyle = '#E74C3C';
+  ctx.beginPath(); ctx.arc(0, 0, 3, 0, Math.PI*2); ctx.fill();
+  ctx.fillStyle = '#2c3e50';
+  ctx.fillText('O', 10, -8);
+  // Radius
+  ctx.strokeStyle = '#F5A623';
+  ctx.beginPath(); ctx.moveTo(0,0); ctx.lineTo(s*0.42, -s*0.42); ctx.stroke();
+  ctx.fillStyle = '#F5A623';
+  ctx.fillText('r', s*0.15, -s*0.25);
+  // Chord
+  ctx.strokeStyle = '#4A90D9';
+  ctx.beginPath(); ctx.moveTo(-s*0.35, s*0.48); ctx.lineTo(s*0.5, s*0.33); ctx.stroke();
+  ctx.fillStyle = '#2c3e50';
+  ctx.fillText('弦', s*0.1, s*0.48);
+}
+
+function drawSymmetry(ctx, s) {
+  // Dashed symmetry axis
+  ctx.setLineDash([6, 6]);
+  ctx.strokeStyle = '#E74C3C';
+  ctx.beginPath(); ctx.moveTo(0, -s*0.8); ctx.lineTo(0, s*0.8); ctx.stroke();
+  ctx.setLineDash([]);
+  ctx.strokeStyle = '#4A90D9';
+  // Left triangle
+  ctx.beginPath();
+  ctx.moveTo(-s*0.15, -s*0.5);
+  ctx.lineTo(-s*0.7, s*0.4);
+  ctx.lineTo(-s*0.15, s*0.4);
+  ctx.closePath();
+  ctx.fill(); ctx.stroke();
+  // Right triangle (mirror)
+  ctx.beginPath();
+  ctx.moveTo(s*0.15, -s*0.5);
+  ctx.lineTo(s*0.7, s*0.4);
+  ctx.lineTo(s*0.15, s*0.4);
+  ctx.closePath();
+  ctx.fill(); ctx.stroke();
+  ctx.fillStyle = '#E74C3C';
+  ctx.fillText('对称轴', 30, -s*0.75);
+}
+
+function drawLinear(ctx, s) {
+  drawCoordinateAxes(ctx, s);
+  // Line y = 0.6x + 0.2
+  ctx.strokeStyle = '#E74C3C';
+  ctx.lineWidth = 2.5;
+  ctx.beginPath();
+  const y1 = -0.6 * s + 0.2 * s;
+  const y2 = 0.6 * s + 0.2 * s;
+  ctx.moveTo(-s, y1);
+  ctx.lineTo(s, y2);
+  ctx.stroke();
+  ctx.fillStyle = '#E74C3C';
+  ctx.fillText('y=kx+b', s*0.5, (0.6*s*0.5+0.2*s)-10);
+}
+
+function drawParabola(ctx, s) {
+  drawCoordinateAxes(ctx, s);
+  ctx.strokeStyle = '#E74C3C';
+  ctx.lineWidth = 2.5;
+  ctx.beginPath();
+  const scaleY = s * 0.25;
+  for (let x = -s; x <= s; x += 2) {
+    const y = -(x*x / (s*s)) * s * 0.6;
+    if (x === -s) ctx.moveTo(x, y);
+    else ctx.lineTo(x, y);
+  }
+  ctx.stroke();
+  ctx.fillStyle = '#E74C3C';
+  ctx.fillText('y=ax²+bx+c', s*0.4, -s*0.3);
+}
+
+function drawHyperbola(ctx, s) {
+  drawCoordinateAxes(ctx, s);
+  ctx.strokeStyle = '#E74C3C';
+  ctx.lineWidth = 2.5;
+  // First quadrant branch
+  const k = s * s * 0.15;
+  ctx.beginPath();
+  for (let x = s*0.05; x <= s*0.95; x += 2) {
+    const y = -(k / x);
+    if (x < s*0.06) ctx.moveTo(x, y);
+    else ctx.lineTo(x, y);
+  }
+  ctx.stroke();
+  // Third quadrant
+  ctx.beginPath();
+  for (let x = -s*0.95; x <= -s*0.05; x += 2) {
+    const y = -(k / x);
+    if (x < -s*0.94) ctx.moveTo(x, y);
+    else ctx.lineTo(x, y);
+  }
+  ctx.stroke();
+  ctx.fillStyle = '#E74C3C';
+  ctx.fillText('y=k/x', s*0.5, -s*0.4);
+}
+
+function drawRotation(ctx, s) {
+  // Original triangle
+  ctx.save();
+  ctx.globalAlpha = 0.3;
+  ctx.beginPath();
+  ctx.moveTo(-s*0.2, -s*0.6);
+  ctx.lineTo(-s*0.7, s*0.4);
+  ctx.lineTo(s*0.3, s*0.2);
+  ctx.closePath();
+  ctx.fill(); ctx.stroke();
+  ctx.restore();
+  // Rotated triangle (90°)
+  ctx.save();
+  ctx.beginPath();
+  ctx.moveTo(s*0.6, -s*0.2);
+  ctx.lineTo(-s*0.4, -s*0.7);
+  ctx.lineTo(-s*0.2, s*0.3);
+  ctx.closePath();
+  ctx.fill(); ctx.stroke();
+  ctx.restore();
+  // Rotation center
+  ctx.fillStyle = '#E74C3C';
+  ctx.beginPath(); ctx.arc(0, 0, 4, 0, Math.PI*2); ctx.fill();
+  ctx.fillText('O', 14, -10);
+  ctx.fillText('旋转90°', s*0.1, s*0.3);
+}
+
+function drawPoints(ctx, s) {
+  // Line with points
+  ctx.strokeStyle = '#4A90D9';
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.moveTo(-s*0.8, 0);
+  ctx.lineTo(s*0.8, 0);
+  ctx.stroke();
+  // Points
+  const pts = [{x:-s*0.6, label:'A', color:'#E74C3C'},
+               {x:-s*0.15, label:'B', color:'#F5A623'},
+               {x:s*0.5, label:'C', color:'#27AE60'}];
+  pts.forEach(p => {
+    ctx.fillStyle = p.color;
+    ctx.beginPath(); ctx.arc(p.x, 0, 5, 0, Math.PI*2); ctx.fill();
+    ctx.fillStyle = '#2c3e50';
+    ctx.fillText(p.label, p.x, -16);
+  });
+  ctx.fillText('两点确定一条直线', 0, s*0.25);
+}
+
+function drawCoordinateAxes(ctx, s) {
+  ctx.strokeStyle = '#8899aa';
+  ctx.lineWidth = 1;
+  ctx.beginPath(); ctx.moveTo(-s, 0); ctx.lineTo(s, 0); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(0, -s); ctx.lineTo(0, s); ctx.stroke();
+  ctx.fillStyle = '#8899aa';
+  ctx.fillText('x', s-8, 14);
+  ctx.fillText('y', 10, -s+8);
+  ctx.fillText('O', -10, 14);
+}
+
+function setupGeoTouch(geo) {
+  const { container, canvas } = geo;
+  let touches = {};
+
+  container.addEventListener('touchstart', (e) => {
+    if (e.touches.length === 1) {
+      geo.dragStart = { x: e.touches[0].clientX, y: e.touches[0].clientY };
+      geo.isDragging = true;
+    } else if (e.touches.length === 2) {
+      geo.isDragging = false;
+      const dx = e.touches[0].clientX - e.touches[1].clientX;
+      const dy = e.touches[0].clientY - e.touches[1].clientY;
+      geo.pinchStartDist = Math.hypot(dx, dy);
+      geo.pinchStartScale = geo.scale;
+    }
+    e.preventDefault();
+  }, { passive: false });
+
+  container.addEventListener('touchmove', (e) => {
+    if (e.touches.length === 1 && geo.isDragging && geo.dragStart) {
+      const dx = e.touches[0].clientX - geo.dragStart.x;
+      const dy = e.touches[0].clientY - geo.dragStart.y;
+      geo.offsetX += dx;
+      geo.offsetY += dy;
+      geo.dragStart = { x: e.touches[0].clientX, y: e.touches[0].clientY };
+      drawGeo(geo);
+    } else if (e.touches.length === 2) {
+      const dx = e.touches[0].clientX - e.touches[1].clientX;
+      const dy = e.touches[0].clientY - e.touches[1].clientY;
+      const dist = Math.hypot(dx, dy);
+      if (geo.pinchStartDist > 0) {
+        geo.scale = Math.max(0.3, Math.min(3, geo.pinchStartScale * (dist / geo.pinchStartDist)));
+        drawGeo(geo);
+      }
+    }
+    e.preventDefault();
+  }, { passive: false });
+
+  container.addEventListener('touchend', () => {
+    geo.isDragging = false;
+    geo.dragStart = null;
+    geo.pinchStartDist = 0;
+  });
+
+  // Mouse fallback
+  let mouseDown = false;
+  container.addEventListener('mousedown', (e) => {
+    mouseDown = true;
+    geo.dragStart = { x: e.clientX, y: e.clientY };
+  });
+  container.addEventListener('mousemove', (e) => {
+    if (!mouseDown || !geo.dragStart) return;
+    geo.offsetX += e.clientX - geo.dragStart.x;
+    geo.offsetY += e.clientY - geo.dragStart.y;
+    geo.dragStart = { x: e.clientX, y: e.clientY };
+    drawGeo(geo);
+  });
+  container.addEventListener('mouseup', () => { mouseDown = false; });
+  container.addEventListener('mouseleave', () => { mouseDown = false; });
+  container.addEventListener('wheel', (e) => {
+    e.preventDefault();
+    geo.scale = Math.max(0.3, Math.min(3, geo.scale - e.deltaY * 0.002));
+    drawGeo(geo);
+  }, { passive: false });
+}
+
+window.toggleFullscreenGeo = function(id) {
+  const geo = geoCanvases.get(id);
+  if (!geo) return;
+  geo.container.classList.toggle('full');
+  setTimeout(() => { resizeGeoCanvas(geo); drawGeo(geo); }, 100);
+};
+
+/* ═══════════════════════════════════════════════
+   3D THREE.JS
+   ═══════════════════════════════════════════════ */
+const d3Scenes = new Map();
+
+function initAll3D() {
+  if (!threeReady || !THREE) {
+    if (!threeReady && !window.__threeLoading) {
+      window.__threeLoading = true;
+      loadThree().then(ok => {
+        window.__threeLoading = false;
+        if (ok) initAll3D();
+      });
+    }
+    return;
+  }
+  document.querySelectorAll('.d3-container').forEach(container => {
+    if (d3Scenes.has(container.id) || container.dataset.failed) return;
+    const drawType = container.dataset.draw;
+    const w = container.clientWidth || 320;
+    const h = container.clientHeight || 280;
+
+    let renderer;
+    try {
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(45, w/h, 0.1, 100);
+      camera.position.set(3, 2.5, 5);
+      camera.lookAt(0, 0, 0);
+
+      renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+      renderer.setSize(w, h);
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+      renderer.shadowMap.enabled = true;
+      container.appendChild(renderer.domElement);
+
+      const controls = createOrbitControls(camera, renderer.domElement);
+      controls.minDistance = 2;
+      controls.maxDistance = 12;
+
+      scene.add(new THREE.AmbientLight(0xffffff, 0.6));
+      const dirLight = new THREE.DirectionalLight(0xffffff, 1);
+      dirLight.position.set(5, 8, 5);
+      dirLight.castShadow = true;
+      scene.add(dirLight);
+      scene.add(new THREE.HemisphereLight(0x3b82f6, 0x16213e, 0.3));
+
+      scene.add(new THREE.GridHelper(6, 20, 0x334466, 0x1a2a40));
+
+      let mesh;
+      if (drawType === 'pythagorean') mesh = createPythagorean3D();
+      else if (drawType === 'sphere') mesh = createSphere3D();
+      else if (drawType === 'cylinder') mesh = createCylinder3D();
+      else if (drawType === 'cone') mesh = createCone3D();
+      else mesh = createDefault3D();
+      scene.add(mesh);
+
+      const d3Obj = { scene, camera, renderer, controls, mesh, container };
+      d3Scenes.set(container.id, d3Obj);
+      animate3D(d3Obj);
+    } catch (e) {
+      console.warn('3D 渲染初始化失败：', e.message);
+      container.dataset.failed = '1';
+      const hint = container.querySelector('.d3-hint');
+      if (hint) hint.textContent = '📱 当前环境暂不支持 3D 渲染，请用支持 WebGL 的浏览器查看';
+    }
+  });
+}
+
+function createPythagorean3D() {
+  const group = new THREE.Group();
+
+  // Right triangle (colored face)
+  const triShape = new THREE.Shape();
+  triShape.moveTo(0, 0);
+  triShape.lineTo(1.5, 0);
+  triShape.lineTo(0, 0.9);
+  triShape.closePath();
+  const triGeom = new THREE.ExtrudeGeometry(triShape, { depth: 0.05, bevelEnabled: true, bevelThickness: 0.02, bevelSize: 0.02 });
+  const triMat = new THREE.MeshStandardMaterial({ color: 0x4A90D9, roughness: 0.3, metalness: 0.1 });
+  const triMesh = new THREE.Mesh(triGeom, triMat);
+  triMesh.position.set(-0.75, -0.45, -0.025);
+  group.add(triMesh);
+
+  // Square on side a (vertical)
+  const sqAGeom = new THREE.BoxGeometry(0.9, 0.9, 0.05);
+  const sqAMat = new THREE.MeshStandardMaterial({ color: 0xF5A623, roughness: 0.3, metalness: 0.1, transparent: true, opacity: 0.8 });
+  const sqA = new THREE.Mesh(sqAGeom, sqAMat);
+  sqA.position.set(0, 0.9/2, 0);
+  group.add(sqA);
+
+  // Square on side b (horizontal)
+  const sqBGeom = new THREE.BoxGeometry(1.5, 1.5, 0.05);
+  const sqBMat = new THREE.MeshStandardMaterial({ color: 0x27AE60, roughness: 0.3, metalness: 0.1, transparent: true, opacity: 0.8 });
+  const sqB = new THREE.Mesh(sqBGeom, sqBMat);
+  sqB.position.set(1.5/2, 0, 0);
+  group.add(sqB);
+
+  // Square on hypotenuse
+  const cLen = Math.sqrt(0.9*0.9 + 1.5*1.5);
+  const sqCGeom = new THREE.BoxGeometry(cLen, cLen, 0.05);
+  const sqCMat = new THREE.MeshStandardMaterial({ color: 0xE74C3C, roughness: 0.3, metalness: 0.1, transparent: true, opacity: 0.7 });
+  const sqC = new THREE.Mesh(sqCGeom, sqCMat);
+  const angle = Math.atan2(0.9, 1.5);
+  sqC.position.set(0.75, 0.45, 0.03);
+  sqC.rotation.z = -angle;
+  group.add(sqC);
+
+  // Edges
+  const edgesGeom = new THREE.EdgesGeometry(triGeom);
+  const edgesMat = new THREE.LineBasicMaterial({ color: 0x2c3e50, linewidth: 1 });
+  const edges = new THREE.LineSegments(edgesGeom, edgesMat);
+  edges.position.copy(triMesh.position);
+  group.add(edges);
+
+  // Labels as sprites (simple approach: small colored spheres at corners)
+  const cornerMat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.2 });
+  [[0,0,0], [1.5,0,0], [0,0.9,0]].forEach(([x,y,z]) => {
+    const sphere = new THREE.Mesh(new THREE.SphereGeometry(0.06, 16, 16), cornerMat);
+    sphere.position.set(x, y, z+0.05);
+    group.add(sphere);
+  });
+
+  group.position.set(-0.75, -0.3, 0);
+  return group;
+}
+
+function createDefault3D() {
+  const group = new THREE.Group();
+  // Cube
+  const geom = new THREE.BoxGeometry(1.2, 1.2, 1.2);
+  const mat = new THREE.MeshStandardMaterial({ color: 0x4A90D9, roughness: 0.2, metalness: 0.3 });
+  const cube = new THREE.Mesh(geom, mat);
+  cube.castShadow = true;
+  group.add(cube);
+  // Edges
+  const edgeGeom = new THREE.EdgesGeometry(geom);
+  const edgeMat = new THREE.LineBasicMaterial({ color: 0x2c3e50 });
+  group.add(new THREE.LineSegments(edgeGeom, edgeMat));
+  return group;
+}
+
+function createSphere3D() {
+  const group = new THREE.Group();
+  // Sphere
+  const geom = new THREE.SphereGeometry(1, 48, 48);
+  const mat = new THREE.MeshStandardMaterial({ color: 0x3b82f6, roughness: 0.2, metalness: 0.2, transparent: true, opacity: 0.85 });
+  const sphere = new THREE.Mesh(geom, mat);
+  sphere.castShadow = true;
+  group.add(sphere);
+  // Wireframe overlay
+  const wireGeom = new THREE.SphereGeometry(1.01, 24, 12);
+  const wireMat = new THREE.MeshBasicMaterial({ color: 0xffffff, wireframe: true, transparent: true, opacity: 0.12 });
+  group.add(new THREE.Mesh(wireGeom, wireMat));
+  // Axes
+  const axisLen = 1.4;
+  const axisColors = [0xff4444, 0x44ff44, 0x4444ff];
+  [[[0,0,0],[axisLen,0,0]],[[0,0,0],[0,axisLen,0]],[[0,0,0],[0,0,axisLen]]].forEach(([[x1,y1,z1],[x2,y2,z2]], i) => {
+    const pts = [new THREE.Vector3(x1,y1,z1), new THREE.Vector3(x2,y2,z2)];
+    const lineGeom = new THREE.BufferGeometry().setFromPoints(pts);
+    const line = new THREE.Line(lineGeom, new THREE.LineBasicMaterial({ color: axisColors[i] }));
+    group.add(line);
+  });
+  return group;
+}
+
+function createCylinder3D() {
+  const group = new THREE.Group();
+  const geom = new THREE.CylinderGeometry(0.8, 0.8, 1.6, 48);
+  const mat = new THREE.MeshStandardMaterial({ color: 0xf59e0b, roughness: 0.2, metalness: 0.3 });
+  const cylinder = new THREE.Mesh(geom, mat);
+  cylinder.castShadow = true;
+  group.add(cylinder);
+  // Edges
+  const edgeGeom = new THREE.EdgesGeometry(geom);
+  const edgeMat = new THREE.LineBasicMaterial({ color: 0x2c3e50 });
+  group.add(new THREE.LineSegments(edgeGeom, edgeMat));
+  return group;
+}
+
+function createCone3D() {
+  const group = new THREE.Group();
+  const geom = new THREE.ConeGeometry(0.8, 1.6, 48);
+  const mat = new THREE.MeshStandardMaterial({ color: 0x27AE60, roughness: 0.2, metalness: 0.3 });
+  const cone = new THREE.Mesh(geom, mat);
+  cone.castShadow = true;
+  group.add(cone);
+  // Edges
+  const edgeGeom = new THREE.EdgesGeometry(geom);
+  const edgeMat = new THREE.LineBasicMaterial({ color: 0x2c3e50 });
+  group.add(new THREE.LineSegments(edgeGeom, edgeMat));
+  return group;
+}
+
+/* 轻量轨道控制器（不依赖 OrbitControls，移动端触摸优先）*/
+function createOrbitControls(camera, dom) {
+  const target = new THREE.Vector3(0, 0, 0);
+  let radius = camera.position.length();
+  let theta = Math.atan2(camera.position.x, camera.position.z);
+  let phi = Math.acos(camera.position.y / radius);
+  const minDistance = 2, maxDistance = 14;
+  let autoRotate = true, autoSpeed = 0.003;
+  let lastX = 0, lastY = 0, dragging = false;
+  let pinchStart = 0, pinchRadius = radius;
+
+  function apply() {
+    phi = Math.max(0.15, Math.min(Math.PI - 0.15, phi));
+    radius = Math.max(minDistance, Math.min(maxDistance, radius));
+    camera.position.set(
+      radius * Math.sin(phi) * Math.sin(theta),
+      radius * Math.cos(phi),
+      radius * Math.sin(phi) * Math.cos(theta)
+    );
+    camera.lookAt(target);
+  }
+  apply();
+
+  function onDown(x, y) { dragging = true; lastX = x; lastY = y; autoRotate = false; }
+  function onMove(x, y) {
+    if (!dragging) return;
+    theta -= (x - lastX) * 0.01;
+    phi -= (y - lastY) * 0.01;
+    lastX = x; lastY = y;
+    apply();
+  }
+  function onUp() { dragging = false; setTimeout(()=>autoRotate = true, 2500); }
+
+  dom.addEventListener('mousedown', e => onDown(e.clientX, e.clientY));
+  window.addEventListener('mousemove', e => onMove(e.clientX, e.clientY));
+  window.addEventListener('mouseup', onUp);
+  dom.addEventListener('touchstart', e => {
+    if (e.touches.length === 1) onDown(e.touches[0].clientX, e.touches[0].clientY);
+    else if (e.touches.length === 2) {
+      pinchStart = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY);
+      pinchRadius = radius;
+    }
+  }, { passive: true });
+  dom.addEventListener('touchmove', e => {
+    if (e.touches.length === 1) onMove(e.touches[0].clientX, e.touches[0].clientY);
+    else if (e.touches.length === 2) {
+      const d = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY);
+      if (pinchStart > 0) { radius = pinchRadius * (pinchStart / d); apply(); }
+    }
+  }, { passive: true });
+  dom.addEventListener('touchend', onUp);
+  dom.addEventListener('wheel', e => { radius += e.deltaY * 0.01; apply(); }, { passive: true });
+
+  return {
+    target, minDistance, maxDistance,
+    update() { if (autoRotate) { theta += autoSpeed; apply(); } }
+  };
+}
+
+function animate3D(d3Obj) {
+  const { renderer, scene, camera, controls } = d3Obj;
+  function animate() {
+    if (!d3Scenes.has(d3Obj.container.id)) return;
+    requestAnimationFrame(animate);
+    controls.update();
+    renderer.render(scene, camera);
+  }
+  animate();
+}
+
+// Handle resize for 3D containers
+window.addEventListener('resize', () => {
+  d3Scenes.forEach((d3Obj, id) => {
+    const container = d3Obj.container;
+    if (!container || !container.isConnected) { d3Scenes.delete(id); return; }
+    const w = container.clientWidth;
+    const h = container.clientHeight;
+    d3Obj.camera.aspect = w / h;
+    d3Obj.camera.updateProjectionMatrix();
+    d3Obj.renderer.setSize(w, h);
+  });
+  geoCanvases.forEach((geo, id) => {
+    if (!geo.container.isConnected) { geoCanvases.delete(id); return; }
+    resizeGeoCanvas(geo);
+    drawGeo(geo);
+  });
+});
+
+/* ═══════════════════════════════════════════════
+   DRAG MATCH
+   ═══════════════════════════════════════════════ */
+function initMatchEvents() {
+  document.querySelectorAll('.match-chip').forEach(chip => {
+    chip.addEventListener('dragstart', (e) => {
+      chip.classList.add('dragging');
+      e.dataTransfer.setData('text/plain', JSON.stringify({ value: chip.dataset.value, chipId: chip.id }));
+      e.dataTransfer.effectAllowed = 'move';
+    });
+    chip.addEventListener('dragend', () => chip.classList.remove('dragging'));
+
+    // Touch drag
+    chip.addEventListener('touchstart', function(e) {
+      this.classList.add('dragging');
+      const touch = e.touches[0];
+      this._touchData = { value: this.dataset.value, chipId: this.id, x: touch.clientX, y: touch.clientY };
+    }, { passive: false });
+    chip.addEventListener('touchmove', function(e) {
+      e.preventDefault();
+      this._touchData = { ...this._touchData, x: e.touches[0].clientX, y: e.touches[0].clientY };
+      this.style.position = 'fixed';
+      this.style.left = (e.touches[0].clientX - 40) + 'px';
+      this.style.top = (e.touches[0].clientY - 20) + 'px';
+      this.style.zIndex = '300';
+    }, { passive: false });
+    chip.addEventListener('touchend', function(e) {
+      this.classList.remove('dragging');
+      this.style.position = '';
+      this.style.left = '';
+      this.style.top = '';
+      this.style.zIndex = '';
+      if (!this._touchData) return;
+      const dropEl = document.elementFromPoint(this._touchData.x, this._touchData.y);
+      const dropZone = dropEl?.closest('.match-drop');
+      if (dropZone) {
+        handleMatchDrop(dropZone, this._touchData.value, this._touchData.chipId);
+      }
+      this._touchData = null;
+    });
+  });
+
+  document.querySelectorAll('.match-drop').forEach(drop => {
+    drop.addEventListener('dragover', (e) => { e.preventDefault(); drop.classList.add('hover'); });
+    drop.addEventListener('dragleave', () => drop.classList.remove('hover'));
+    drop.addEventListener('drop', (e) => {
+      e.preventDefault();
+      drop.classList.remove('hover');
+      try {
+        const data = JSON.parse(e.dataTransfer.getData('text/plain'));
+        handleMatchDrop(drop, data.value, data.chipId);
+      } catch(e) {}
+    });
+  });
+}
+
+function handleMatchDrop(dropEl, value, chipId) {
+  const answer = dropEl.dataset.answer;
+  if (value === answer) {
+    dropEl.textContent = value;
+    dropEl.classList.add('matched');
+    state.matchResults[dropEl.dataset.match] = value;
+    const chip = document.getElementById(chipId);
+    if (chip) chip.classList.add('used');
+  } else {
+    dropEl.style.borderColor = '#E74C3C';
+    dropEl.style.background = '#fdecea';
+    setTimeout(() => { dropEl.style.borderColor = ''; dropEl.style.background = ''; }, 600);
+  }
+}
+
+/* ═══════════════════════════════════════════════
+   DRAG SORT
+   ═══════════════════════════════════════════════ */
+function initSortEvents() {
+  document.querySelectorAll('.sort-item').forEach(item => {
+    // Mouse drag
+    item.addEventListener('dragstart', (e) => {
+      item.classList.add('dragging');
+      e.dataTransfer.effectAllowed = 'move';
+      e.dataTransfer.setData('text/plain', item.dataset.idx);
+    });
+    item.addEventListener('dragend', () => item.classList.remove('dragging'));
+    item.addEventListener('dragover', (e) => {
+      e.preventDefault();
+      e.dataTransfer.dropEffect = 'move';
+      item.classList.add('drag-over');
+    });
+    item.addEventListener('dragleave', () => item.classList.remove('drag-over'));
+    item.addEventListener('drop', (e) => {
+      e.preventDefault();
+      item.classList.remove('drag-over');
+      const fromIdx = e.dataTransfer.getData('text/plain');
+      const toIdx = item.dataset.idx;
+      if (fromIdx !== toIdx) {
+        swapSortItems(item.closest('.sort-list'), parseInt(fromIdx), parseInt(toIdx));
+      }
+    });
+
+    // Touch drag
+    let touchStartY = 0;
+    let touchClone = null;
+    let touchFromIdx = null;
+    item.addEventListener('touchstart', function(e) {
+      touchStartY = e.touches[0].clientY;
+      touchFromIdx = this.dataset.idx;
+      this.classList.add('dragging');
+      touchClone = this.cloneNode(true);
+      touchClone.style.position = 'fixed';
+      touchClone.style.left = this.getBoundingClientRect().left + 'px';
+      touchClone.style.top = (e.touches[0].clientY - 25) + 'px';
+      touchClone.style.width = this.offsetWidth + 'px';
+      touchClone.style.zIndex = '300';
+      touchClone.style.opacity = '0.85';
+      touchClone.style.pointerEvents = 'none';
+      document.body.appendChild(touchClone);
+    }, { passive: false });
+    item.addEventListener('touchmove', function(e) {
+      e.preventDefault();
+      if (touchClone) {
+        touchClone.style.top = (e.touches[0].clientY - 25) + 'px';
+      }
+      const elem = document.elementFromPoint(e.touches[0].clientX, e.touches[0].clientY);
+      const sortItem = elem?.closest('.sort-item');
+      document.querySelectorAll('.sort-item').forEach(s => s.classList.remove('drag-over'));
+      if (sortItem && sortItem !== this) sortItem.classList.add('drag-over');
+    }, { passive: false });
+    item.addEventListener('touchend', function(e) {
+      this.classList.remove('dragging');
+      if (touchClone) { touchClone.remove(); touchClone = null; }
+      document.querySelectorAll('.sort-item').forEach(s => s.classList.remove('drag-over'));
+      const elem = document.elementFromPoint(
+        e.changedTouches[0].clientX,
+        e.changedTouches[0].clientY
+      );
+      const sortItem = elem?.closest('.sort-item');
+      if (sortItem && sortItem !== this) {
+        swapSortItems(this.closest('.sort-list'), parseInt(touchFromIdx), parseInt(sortItem.dataset.idx));
+      }
+    });
+  });
+
+  // Sort check buttons
+  document.querySelectorAll('.sort-check-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const topicId = btn.dataset.sort;
+      const sortList = document.querySelector(`#sort-${topicId} .sort-list`);
+      const items = sortList.querySelectorAll('.sort-item span:last-child');
+      // Find topic to get original sortSteps
+      const gradeData = CURRICULUM.grades[state.currentGrade];
+      const allTopics = [...(gradeData.basic||[]), ...(gradeData.key||[]), ...(gradeData.difficult||[])];
+      const topic = allTopics.find(t => t.id === topicId);
+      if (!topic || !topic.sortSteps) return;
+      const currentOrder = Array.from(items).map(s => s.textContent);
+      const correctOrder = topic.sortSteps;
+      const fb = document.getElementById(`sort-fb-${topicId}`);
+      const isCorrect = currentOrder.every((v, i) => v === correctOrder[i]);
+      if (isCorrect) {
+        fb.style.display = 'block';
+        fb.style.color = 'var(--success)';
+        fb.textContent = '✅ 排序正确！';
+      } else {
+        fb.style.display = 'block';
+        fb.style.color = 'var(--danger)';
+        fb.textContent = '❌ 排序不正确，请再试试';
+      }
+    });
+  });
+}
+
+function swapSortItems(listEl, fromIdx, toIdx) {
+  const items = listEl.querySelectorAll('.sort-item');
+  if (fromIdx < 0 || fromIdx >= items.length || toIdx < 0 || toIdx >= items.length) return;
+  const fromEl = items[fromIdx];
+  const toEl = items[toIdx];
+  if (fromIdx < toIdx) {
+    toEl.parentNode.insertBefore(fromEl, toEl.nextSibling);
+  } else {
+    toEl.parentNode.insertBefore(fromEl, toEl);
+  }
+  // Update data-idx attributes
+  listEl.querySelectorAll('.sort-item').forEach((el, i) => {
+    el.dataset.idx = i;
+  });
+}
+
+/* ═══════════════════════════════════════════════
+   EVENTS
+   ═══════════════════════════════════════════════ */
+// Grade tabs
+document.getElementById('gradeTabs').addEventListener('click', (e) => {
+  const tab = e.target.closest('.grade-tab');
+  if (!tab) return;
+  document.querySelectorAll('.grade-tab').forEach(t => t.classList.remove('active'));
+  tab.classList.add('active');
+  state.currentGrade = parseInt(tab.dataset.grade);
+  state.expandedCards.clear();
+  renderAll();
+});
+
+// Category tabs
+document.getElementById('catTabs').addEventListener('click', (e) => {
+  const tab = e.target.closest('.cat-tab');
+  if (!tab) return;
+  document.querySelectorAll('.cat-tab').forEach(t => {
+    t.classList.remove('active','accent-active','danger-active');
+  });
+  state.currentCat = tab.dataset.cat;
+  const cls = getCatClass(state.currentCat);
+  if (cls) tab.classList.add(cls);
+  else tab.classList.add('active');
+  state.expandedCards.clear();
+  renderAll();
+});
+
+// Bottom nav
+document.querySelector('.bottom-nav').addEventListener('click', (e) => {
+  const nav = e.target.closest('.nav-item');
+  if (!nav) return;
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  nav.classList.add('active');
+  state.currentSubject = nav.dataset.view;
+  state.expandedCards.clear();
+  renderAll();
+});
+
+// Topic expand/collapse
+topicList.addEventListener('click', (e) => {
+  const header = e.target.closest('.topic-header');
+  if (!header) return;
+  const topicId = header.dataset.topic;
+  if (state.expandedCards.has(topicId)) {
+    state.expandedCards.delete(topicId);
+  } else {
+    state.expandedCards.add(topicId);
+    expandedCount++;
+    ws.expandedCount = expandedCount; saveWs();
+    if (expandedCount >= 10) unlockAchievement('explorer');
+    beep(420,0.06,'sine',0.03);
+  }
+  // Re-render just this card
+  const card = header.closest('.topic-card');
+  const isOpen = state.expandedCards.has(topicId);
+  if (isOpen) {
+    card.classList.add('open');
+  } else {
+    card.classList.remove('open');
+  }
+  // If newly opened, init geo/3d
+  if (isOpen) {
+    requestAnimationFrame(() => {
+      initAllGeo();
+      initAll3D();
+      initMatchEvents();
+      initSortEvents();
+    });
+  }
+});
+
+// Exercise clicks
+topicList.addEventListener('click', (e) => {
+  const opt = e.target.closest('.exercise-option');
+  if (!opt) return;
+  const exKey = opt.dataset.ex;
+  const oi = parseInt(opt.dataset.oi);
+
+  // Find the topic to get the exercise
+  const gradeData = CURRICULUM.grades[state.currentGrade];
+  const allTopics = [...(gradeData.basic||[]), ...(gradeData.key||[]), ...(gradeData.difficult||[])];
+  for (const t of allTopics) {
+    const exIdx = parseInt(exKey.split('-').pop());
+    if (exKey.startsWith(t.id + '-') && t.exercises && t.exercises[exIdx]) {
+      const ex = t.exercises[exIdx];
+      const correct = oi === ex.answer;
+      state.exerciseResults[exKey] = correct ? 'correct' : 'wrong';
+      state[`exSelected_${exKey}`] = oi;
+      updateProgress(t.id, correct);
+      if (window.__hookExercise) window.__hookExercise(correct, t.id);
+      break;
+    }
+  }
+
+  // Re-render just this exercise item
+  const exItem = opt.closest('.exercise-item');
+  const exKey2 = exKey;
+  const result = state.exerciseResults[exKey2];
+  exItem.className = 'exercise-item ' + (result === 'correct' ? 'correct' : result === 'wrong' ? 'wrong' : '');
+
+  // Update options
+  exItem.querySelectorAll('.exercise-option').forEach(o => {
+    o.className = 'exercise-option';
+    const oKey = o.dataset.ex;
+    const oIdx = parseInt(o.dataset.oi);
+    // Find the answer
+    for (const t of allTopics) {
+      const exIdx = parseInt(oKey.split('-').pop());
+      if (oKey.startsWith(t.id + '-') && t.exercises && t.exercises[exIdx]) {
+        if (oIdx === t.exercises[exIdx].answer) o.classList.add('correct-choice');
+        if (result === 'wrong' && oIdx === state[`exSelected_${oKey}`]) o.classList.add('wrong-choice');
+        if (oIdx === state[`exSelected_${oKey}`] && result !== 'wrong') o.classList.add('selected');
+        break;
+      }
+    }
+  });
+
+  // Update feedback
+  const fb = exItem.querySelector('.exercise-feedback');
+  const praise2 = ['✅ 太棒了，答对了！','🎉 漂亮！完全正确','🌟 你真聪明，对了！','💡 答对啦，继续保持！'];
+  if (result === 'correct') fb.textContent = praise2[Math.floor(Math.random()*praise2.length)];
+  else if (result === 'wrong') {
+    for (const t of allTopics) {
+      const exIdx = parseInt(exKey2.split('-').pop());
+      if (exKey2.startsWith(t.id + '-') && t.exercises && t.exercises[exIdx]) {
+        fb.textContent = '💪 再想想～正确答案是：' + t.exercises[exIdx].options[t.exercises[exIdx].answer];
+        break;
+      }
+    }
+  }
+});
+
+// Search
+document.getElementById('searchInput').addEventListener('input', (e) => {
+  state.searchQuery = e.target.value;
+  state.expandedCards.clear();
+  renderAll();
+});
+
+/* ═══════════════════════════════════════════════
+   KNOWLEDGE MAP
+   ═══════════════════════════════════════════════ */
+document.getElementById('knowledgeMapBtn').addEventListener('click', () => {
+  document.getElementById('kmOverlay').classList.add('show');
+  requestAnimationFrame(() => drawKnowledgeMap());
+});
+document.getElementById('kmClose').addEventListener('click', () => {
+  document.getElementById('kmOverlay').classList.remove('show');
+});
+document.getElementById('kmOverlay').addEventListener('click', (e) => {
+  if (e.target === e.currentTarget) e.currentTarget.classList.remove('show');
+});
+
+/* ═══════════════════════════════════════════════
+   WHIMSY 趣味层 — 微交互 / 成就 / 彩蛋 / 音效
+   ═══════════════════════════════════════════════ */
+
+// —— 趣味工具：本地存储 ——
+const WS_KEY = 'mathWhimsy';
+let ws = JSON.parse(localStorage.getItem(WS_KEY) || '{}');
+function saveWs(){ localStorage.setItem(WS_KEY, JSON.stringify(ws)); }
+
+// —— 简易音效（Web Audio，无需外部资源）——
+let audioCtx = null;
+function beep(freq = 600, dur = 0.12, type = 'sine', vol = 0.05) {
+  try {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+    o.type = type; o.frequency.value = freq;
+    g.gain.value = vol;
+    o.connect(g); g.connect(audioCtx.destination);
+    o.start();
+    g.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + dur);
+    o.stop(audioCtx.currentTime + dur);
+  } catch(e){}
+}
+function playSuccess(){ beep(660,0.1,'triangle',0.06); setTimeout(()=>beep(880,0.14,'triangle',0.06),90); }
+function playError(){ beep(200,0.18,'sawtooth',0.04); }
+function playWin(){ [523,659,784,1047].forEach((f,i)=>setTimeout(()=>beep(f,0.18,'triangle',0.06),i*120)); }
+
+// —— 成就 Toast ——
+const achToast = document.getElementById('achToast');
+const achText = document.getElementById('achText');
+let achTimer = null;
+function showAchievement(text, icon='🏆') {
+  achText.textContent = text;
+  achToast.querySelector('.at-icon').textContent = icon;
+  achToast.classList.add('show');
+  clearTimeout(achTimer);
+  achTimer = setTimeout(()=>achToast.classList.remove('show'), 2600);
+}
+
+// —— 庆祝彩屑 ——
+const celebrateLayer = document.getElementById('celebrateLayer');
+function celebrate(count = 40) {
+  playWin();
+  const colors = ['#3b82f6','#8b5cf6','#f59e0b','#10b981','#ef4444','#ec4899'];
+  for (let i = 0; i < count; i++) {
+    const c = document.createElement('div');
+    c.className = 'confetti';
+    c.style.left = Math.random()*100 + 'vw';
+    c.style.background = colors[Math.floor(Math.random()*colors.length)];
+    c.style.animationDuration = (1.5 + Math.random()*1.5) + 's';
+    c.style.animationDelay = (Math.random()*0.4) + 's';
+    c.style.width = (6+Math.random()*8)+'px';
+    c.style.height = (8+Math.random()*10)+'px';
+    celebrateLayer.appendChild(c);
+    setTimeout(()=>c.remove(), 3500);
+  }
+}
+
+// —— 按钮波纹 ——
+function addRipple(e) {
+  const btn = e.currentTarget;
+  const cs = getComputedStyle(btn);
+  if (cs.position === 'static') btn.style.position = 'relative';
+  btn.style.overflow = 'hidden';
+  const rect = btn.getBoundingClientRect();
+  const size = Math.max(rect.width, rect.height);
+  const r = document.createElement('span');
+  r.style.cssText = `position:absolute;border-radius:50%;background:rgba(255,255,255,0.45);
+    width:${size}px;height:${size}px;left:${e.clientX-rect.left-size/2}px;top:${e.clientY-rect.top-size/2}px;
+    transform:scale(0);animation:ripple-anim 0.6s ease-out;pointer-events:none;z-index:5;`;
+  btn.appendChild(r);
+  setTimeout(()=>r.remove(), 600);
+}
+
+// —— 主题切换（日/夜）——
+const themeBtn = document.getElementById('themeBtn');
+if (ws.theme === 'dark') { document.body.classList.add('theme-dark'); themeBtn.textContent = '🌙'; }
+themeBtn.addEventListener('click', () => {
+  document.body.classList.toggle('theme-dark');
+  const dark = document.body.classList.contains('theme-dark');
+  ws.theme = dark ? 'dark' : 'light';
+  themeBtn.textContent = dark ? '🌙' : '🌞';
+  saveWs(); beep(dark?300:700,0.1,'sine',0.05);
+});
+
+// —— 吉祥物 Mascot ——
+const mascotMsgs = [
+  '嗨！我是小狐，陪你一起攻克数学 💪',
+  '做对一题就很棒，做错也不怕，再来一次！',
+  '试试拖动图形，双指缩放超好玩的～',
+  '连续学习会解锁火焰勋章哦 🔥',
+  '遇到难点别慌，点开「难点」分类慢慢看',
+  '做完题记得看进度条，超有成就感！'
+];
+let mascotClicks = 0, mascotTimer = null;
+const mascot = document.getElementById('mascot');
+mascot.addEventListener('click', () => {
+  mascotClicks++;
+  beep(500 + mascotClicks*40, 0.08, 'square', 0.04);
+  if (mascotClicks >= 5) { triggerEaster('mascot'); mascotClicks = 0; return; }
+  showMascotBubble(mascotMsgs[Math.floor(Math.random()*mascotMsgs.length)]);
+});
+function showMascotBubble(text) {
+  document.querySelectorAll('.mascot-bubble').forEach(b=>b.remove());
+  const b = document.createElement('div');
+  b.className = 'mascot-bubble';
+  b.innerHTML = `<span class="mb-close">✕</span>${text}`;
+  document.body.appendChild(b);
+  b.querySelector('.mb-close').addEventListener('click', ()=>b.remove());
+  clearTimeout(mascotTimer);
+  mascotTimer = setTimeout(()=>b.remove(), 4000);
+}
+
+// —— 连续学习 Streak ——
+const streakText = document.getElementById('streakText');
+function updateStreak() {
+  const today = new Date().toDateString();
+  if (!ws.lastDay) { ws.streak = 1; ws.lastDay = today; }
+  else if (ws.lastDay !== today) {
+    const y = new Date(ws.lastDay), diff = Math.floor((new Date(today)-y)/86400000);
+    ws.streak = diff === 1 ? (ws.streak||0)+1 : 1;
+    ws.lastDay = today;
+  }
+  saveWs();
+  streakText.textContent = `连续学习 ${ws.streak} 天`;
+  document.getElementById('floatBadge').querySelector('.fb-emoji').textContent = ws.streak>=3 ? '🔥' : '🌟';
+}
+updateStreak();
+
+// —— 成就系统 ——
+const ACHIEVEMENTS = {
+  firstCorrect: { name:'初露锋芒', icon:'🌟', desc:'答对第一题！' },
+  tenCorrect:   { name:'小试牛刀', icon:'🎯', desc:'累计答对 10 题' },
+  gradeClear:   { name:'通关达人', icon:'🏆', desc:'完成一个年级全部习题' },
+  explorer:     { name:'探索者',   icon:'🧭', desc:'展开了 10 个知识点' }
+};
+ws.achieved = ws.achieved || {};
+function unlockAchievement(key) {
+  if (ws.achieved[key]) return;
+  ws.achieved[key] = true; saveWs();
+  const a = ACHIEVEMENTS[key];
+  showAchievement(`成就解锁：${a.name} — ${a.desc}`, a.icon);
+  celebrate(30);
+}
+let totalCorrect = 0, expandedCount = 0;
+Object.values(state.progress||{}).forEach(p => totalCorrect += p.correct||0);
+expandedCount = ws.expandedCount || 0;
+
+// —— 彩蛋（Konami 码）——
+let konami = [], seq = '38,38,40,40,37,39,37,39,66,65'.split(',').map(Number);
+document.addEventListener('keydown', (e) => {
+  konami.push(e.keyCode);
+  konami = konami.slice(-10);
+  if (konami.join(',') === seq.join(',')) triggerEaster('konami');
+});
+function triggerEaster(type) {
+  const ov = document.getElementById('easterOverlay');
+  const txt = document.getElementById('easterText');
+  txt.textContent = type === 'konami'
+    ? '🎮 经典秘籍激活！你是个真正的游戏高手，数学也难不倒你！'
+    : '🦊 你摸了小狐 5 下！它决定送你一句咒语：数学不可怕，怕的是不开始。';
+  ov.classList.add('show');
+  celebrate(60);
+  beep(880,0.1,'square',0.05); setTimeout(()=>beep(1175,0.15,'square',0.05),120);
+}
+document.getElementById('easterClose').addEventListener('click', () => {
+  document.getElementById('easterOverlay').classList.remove('show');
+});
+
+// —— 钩子：习题批改时触发趣味反馈 ——
+const _origUpdateProgress = updateProgress;
+// 包装 updateProgress 以增加趣味反馈（不破坏原逻辑）
+function hookExerciseFeedback(correct, topicId) {
+  if (correct) {
+    totalCorrect++;
+    playSuccess();
+    if (totalCorrect === 1) unlockAchievement('firstCorrect');
+    if (totalCorrect === 10) unlockAchievement('tenCorrect');
+  } else {
+    playError();
+  }
+  // 检查年级通关
+  checkGradeClear();
+}
+function checkGradeClear() {
+  const gd = CURRICULUM.grades[state.currentGrade];
+  const topics = [...(gd.basic||[]),...(gd.key||[]),...(gd.difficult||[])];
+  const total = topics.reduce((s,t)=>s+(t.exercises?t.exercises.length:0),0);
+  const done = topics.reduce((s,t)=>s+(state.progress[t.id]?.total||0),0);
+  if (total>0 && done>=total && !ws.achieved['gradeClear_'+state.currentGrade]) {
+    ws.achieved['gradeClear_'+state.currentGrade] = true; saveWs();
+    showAchievement(`🏆 七年级通关！本年级习题全部练过`, '🎓');
+    celebrate(50);
+  }
+}
+
+// 在习题点击处理中调用 hook（修改原 updateProgress 调用处）
+// 由于 updateProgress 已被原逻辑调用，这里包裹它
+window.__hookExercise = hookExerciseFeedback;
+
+// —— 全局波纹反馈（按钮按下视觉）——
+document.addEventListener('click', (e) => {
+  const t = e.target.closest('.km-btn, .grade-tab, .cat-tab, .sort-check-btn, .theme-btn, .nav-item, .exercise-option');
+  if (t && e.clientX) addRipple({ currentTarget: t, clientX: e.clientX, clientY: e.clientY });
+}, true);
+
+function drawKnowledgeMap() {
+  const canvas = document.getElementById('kmCanvas');
+  const body = canvas.parentElement;
+  const w = body.clientWidth - 32;
+  const h = Math.min(600, w * 1.2);
+  const dpr = window.devicePixelRatio || 1;
+  canvas.width = w * dpr;
+  canvas.height = h * dpr;
+  canvas.style.width = w + 'px';
+  canvas.style.height = h + 'px';
+  const ctx = canvas.getContext('2d');
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+  ctx.clearRect(0, 0, w, h);
+  ctx.fillStyle = '#fafbfc';
+  ctx.fillRect(0, 0, w, h);
+
+  // Tree layout
+  const grades = CURRICULUM.grades;
+  const gradeNames = {7:'七年级',8:'八年级',9:'九年级'};
+  const subjects = [
+    {key:'algebra', label:'代数', color:'#3b82f6'},
+    {key:'geometry', label:'几何', color:'#27AE60'},
+    {key:'stats', label:'统计', color:'#f59e0b'}
+  ];
+  const catColors = {basic:'#3b82f6', key:'#f59e0b', difficult:'#E74C3C'};
+
+  const rootX = w/2, rootY = 30, rootR = 28;
+  const gradeGap = w/3.2;
+  const gradeY = rootY + 80;
+
+  // Draw root
+  ctx.fillStyle = '#2c3e50';
+  ctx.beginPath(); ctx.arc(rootX, rootY, rootR, 0, Math.PI*2); ctx.fill();
+  ctx.fillStyle = '#fff';
+  ctx.font = 'bold 13px -apple-system, sans-serif';
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.fillText('初中数学', rootX, rootY);
+
+  // Draw grade nodes
+  const gradePositions = [];
+  [7,8,9].forEach((g, gi) => {
+    const gx = rootX + (gi-1) * gradeGap;
+    const gy = gradeY;
+    gradePositions.push({g, x:gx, y:gy});
+
+    // Line from root
+    ctx.strokeStyle = '#8899aa';
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    const angle = Math.atan2(gy-rootY, gx-rootX);
+    ctx.moveTo(rootX + rootR*Math.cos(angle), rootY + rootR*Math.sin(angle));
+    ctx.lineTo(gx, gy-22);
+    ctx.stroke();
+
+    // Grade circle
+    ctx.fillStyle = '#3b82f6';
+    ctx.beginPath(); ctx.arc(gx, gy, 22, 0, Math.PI*2); ctx.fill();
+    ctx.fillStyle = '#fff';
+    ctx.font = 'bold 12px -apple-system, sans-serif';
+    ctx.fillText(gradeNames[g], gx, gy);
+
+    // Subjects under each grade
+    const gradeData = grades[g];
+    const catKeys = ['basic','key','difficult'];
+    const catLabels = ['基础','重点','难点'];
+
+    const subStartY = gy + 50;
+    subjects.forEach((sub, si) => {
+      const sx = gx + (si-1) * 70;
+      const sy = subStartY;
+
+      // Line from grade
+      ctx.strokeStyle = '#8899aa';
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(gx, gy+22);
+      ctx.lineTo(sx, sy-16);
+      ctx.stroke();
+
+      // Subject rect
+      ctx.fillStyle = sub.color;
+      ctx.beginPath();
+      roundRect(ctx, sx-35, sy-16, 70, 32, 8);
+      ctx.fill();
+      ctx.fillStyle = '#fff';
+      ctx.font = 'bold 12px -apple-system, sans-serif';
+      ctx.fillText(sub.label, sx, sy);
+
+      // Topics under subject
+      const allTopics = (gradeData.basic||[]).concat(gradeData.key||[]).concat(gradeData.difficult||[]);
+      const subTopics = allTopics.filter(t => t.subject === sub.key);
+      const topicStartY = sy + 22;
+      subTopics.forEach((t, ti) => {
+        const tx = sx;
+        const ty = topicStartY + ti * 20 + 10;
+        if (ty > h - 20) return;
+
+        // Line
+        ctx.strokeStyle = '#ddd';
+        ctx.lineWidth = 0.5;
+        ctx.beginPath();
+        ctx.moveTo(sx, sy+16);
+        ctx.lineTo(tx, ty-6);
+        ctx.stroke();
+
+        // Topic dot
+        let cat = 'basic';
+        if (gradeData.key && gradeData.key.find(t2 => t2.id===t.id)) cat = 'key';
+        else if (gradeData.difficult && gradeData.difficult.find(t2 => t2.id===t.id)) cat = 'difficult';
+        ctx.fillStyle = catColors[cat];
+        ctx.beginPath(); ctx.arc(tx, ty, 4, 0, Math.PI*2); ctx.fill();
+
+        // Label
+        ctx.fillStyle = '#2c3e50';
+        ctx.font = '10px -apple-system, sans-serif';
+        ctx.textAlign = 'left';
+        const label = t.title.length > 6 ? t.title.slice(0,6)+'..' : t.title;
+        ctx.fillText(label, tx+8, ty+4);
+        ctx.textAlign = 'center';
+      });
+    });
+  });
+}
+
+function roundRect(ctx, x, y, w, h, r) {
+  ctx.moveTo(x+r, y);
+  ctx.lineTo(x+w-r, y);
+  ctx.quadraticCurveTo(x+w, y, x+w, y+r);
+  ctx.lineTo(x+w, y+h-r);
+  ctx.quadraticCurveTo(x+w, y+h, x+w-r, y+h);
+  ctx.lineTo(x+r, y+h);
+  ctx.quadraticCurveTo(x, y+h, x, y+h-r);
+  ctx.lineTo(x, y+r);
+  ctx.quadraticCurveTo(x, y, x+r, y);
+}
+
+/* ═══════════════════════════════════════════════
+   INIT
+   ═══════════════════════════════════════════════ */
+renderAll();
+updateProgressBar();
+// 异步加载 Three.js（失败不影响其余功能）
+loadThree();
+
+console.log('📐 人教版初中数学互动教材已就绪');
+console.log('   CURRICULUM 数据集包含 ' +
+  Object.values(CURRICULUM.grades).reduce((sum, g) =>
+    sum + (g.basic?.length||0) + (g.key?.length||0) + (g.difficult?.length||0), 0
+  ) + ' 个知识点');
+console.log('   支持：点击展开 | 拖动匹配 | 双指缩放 | 3D旋转');
+</script>
+
+<!-- 白屏诊断：若 5 秒后仍未渲染内容，给出友好提示（兼容老旧浏览器/网络异常）-->
+<script>
+setTimeout(function(){
+  var cards = document.querySelectorAll('.topic-card').length;
+  if (cards === 0) {
+    var d = document.createElement('div');
+    d.style.cssText = 'position:fixed;inset:0;z-index:9999;background:#f4f7fb;display:flex;align-items:center;justify-content:center;padding:30px;text-align:center;font-family:sans-serif;color:#1e293b';
+    d.innerHTML = '<div><div style="font-size:42px;margin-bottom:12px">📱</div>'
+      + '<div style="font-weight:700;font-size:17px;margin-bottom:8px">页面正在加载…</div>'
+      + '<div style="font-size:13px;color:#64748b;line-height:1.7">如长时间空白，请尝试：<br>① 使用最新版 Chrome / Safari 浏览器<br>② 确认手机网络可访问外网 CDN<br>③ 在电脑端 CodeBuddy 内用「预览」打开</div></div>';
+    document.body.appendChild(d);
+  }
+}, 5000);
+</script>
+</body>
+</html>
